@@ -98,9 +98,12 @@ vld_function_impl <- function(x, formals) {
   }
   if (vld_flag(formals)) {
     if (is.primitive(x)) {
-      # formals() is NULL for a primitive; args() warns and returns NULL
-      # for those without a recorded argument list such as `[`
-      x <- suppressWarnings(args(x))
+      # formals() is NULL for a primitive so use args(), which is itself
+      # NULL for those without a recorded argument list such as `[`
+      x <- args(x)
+      if (is.null(x)) {
+        return(!formals)
+      }
     }
     return((length(formals(x)) > 0L) == formals)
   }
