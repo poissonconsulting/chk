@@ -3,7 +3,7 @@
 #' @description
 #' Checks if is a function using
 #'
-#' `is.function(x) && (is.null(formals) || length(formals(x)) == formals)`
+#' `is.function(x)`
 #'
 #' @inheritParams params
 #' @inherit params return
@@ -12,7 +12,7 @@
 #' @family ellipsis_checkers
 #' @family missing_checkers
 #'
-#' @seealso [is.function()] [formals()]
+#' @seealso [is.function()]
 #' @seealso For more details about the use of this function,
 #' please read the article
 #' `vignette("chk-families")`.
@@ -22,8 +22,13 @@
 #' chk_function(mean)
 #' try(chk_function(1))
 #' @export
-chk_function <- function(x, formals = NULL, x_name = NULL) {
-  if (vld_function(x, formals)) {
+chk_function <- function(x, formals = deprecated(), x_name = NULL) {
+  if (is_present(formals)) {
+    deprecate_soft("0.12.0", "chk_function(formals)")
+  } else {
+    formals <- NULL
+  }
+  if (vld_function_formals(x, formals)) {
     return(invisible(x))
   }
   if (is.null(x_name)) {
@@ -53,6 +58,15 @@ chk_function <- function(x, formals = NULL, x_name = NULL) {
 #' vld_function(1)
 #' vld_function(list(1))
 #' @export
-vld_function <- function(x, formals = NULL) {
+vld_function <- function(x, formals = deprecated()) {
+  if (is_present(formals)) {
+    deprecate_soft("0.12.0", "vld_function(formals)")
+  } else {
+    formals <- NULL
+  }
+  vld_function_formals(x, formals)
+}
+
+vld_function_formals <- function(x, formals) {
   is.function(x) && (is.null(formals) || length(formals(x)) == formals)
 }
