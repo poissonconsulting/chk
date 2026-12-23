@@ -10,7 +10,8 @@ abort_chk(..., n = NULL, tidy = TRUE, call = rlang::caller_call(2))
 \item{...}{Multiple objects that are converted to a string using
 \code{paste0(..., collapse = '')}.}
 
-\item{n}{The value of n for converting \code{sprintf}-like types.}
+\item{n}{The number to use as n when converting the \code{sprintf}-like types
+described in \code{\link[=message_chk]{message_chk()}}, or \code{NULL} to leave them as is.}
 
 \item{tidy}{A flag specifying whether capitalize the first character and add a missing period.}
 

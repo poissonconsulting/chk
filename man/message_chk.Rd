@@ -10,7 +10,8 @@ message_chk(..., n = NULL, tidy = TRUE)
 \item{...}{Multiple objects that are converted to a string using
 \code{paste0(..., collapse = '')}.}
 
-\item{n}{The value of n for converting \code{sprintf}-like types.}
+\item{n}{The number to use as n when converting the \code{sprintf}-like types
+described in \code{\link[=message_chk]{message_chk()}}, or \code{NULL} to leave them as is.}
 
 \item{tidy}{A flag specifying whether capitalize the first character and add a missing period.}
 }
@@ -43,16 +44,32 @@ The following recognized \code{sprintf}-like types can be used in a message:
 \item{\verb{\%}}{A literal '\%'.}
 }
 
-The types are replaced in a single left to right pass,
-so \code{\%\%} escapes a literal '\%' and a replacement is never rescanned.
-A '\%' that does not start a recognized type is left as is.
+A single \code{n} applies to every type in the message.
+
+The types are replaced in a single left to right pass and a replacement
+is never rescanned, so
+
+\itemize{
+\item \code{\%\%} gives a literal '\%' that cannot start another type:
+\verb{\%\%s} gives '\%s'.
+\item A '\%' that does not start a recognized type is left as is.
+}
 }
 
 \examples{
+# the types are only replaced if n is supplied
 message_chk("there \%r \%n", " problem director\%ies")
 message_chk("there \%r \%n", " problem director\%ies", n = 1)
 message_chk("There \%r \%n", " problem director\%ies.", n = 3)
+message_chk("there \%r \%n problem value\%s", n = 1)
+message_chk("there \%r \%n problem value\%s", n = 3)
 message_chk("there \%r \%n problem class\%es", n = 1)
 message_chk("there \%r \%n problem class\%es", n = 3)
+# \%\% gives a literal \% which does not start another type
 message_chk("\%n\%\% of value\%s", n = 2)
+message_chk("use \%\%s to pluralize \%n value\%s", n = 2)
+# a \% that does not start a recognized type is left as is
+message_chk("\%n value\%s must be > 50\%", n = 2)
+# tidy = FALSE leaves the capitalization and punctuation as is
+message_chk("there \%r \%n problem value\%s", n = 2, tidy = FALSE)
 }
