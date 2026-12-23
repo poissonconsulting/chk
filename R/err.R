@@ -80,7 +80,7 @@ replace_types_chk <- function(string, n) {
   if ("%y" %in% found) {
     user_env <- caller_user_env()
     deprecate_soft(
-      "0.11.1",
+      "0.12.0",
       what = I("The `%y` type in `message_chk()`"),
       with = I("`%ies`"),
       id = "chk_message_chk_y",
