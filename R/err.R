@@ -18,8 +18,8 @@
 #'   \item{`s`}{'' if n == 1 otherwise 's'}
 #'   \item{`es`}{'' if n == 1 otherwise 'es'}
 #'   \item{`r`}{'is' if n == 1 otherwise 'are'}
-#'   \item{`y`}{'y' if n == 1 otherwise 'ie'}
 #'   \item{`ies`}{'y' if n == 1 otherwise 'ies'}
+#'   \item{`y`}{'y' if n == 1 otherwise 'ie'. Soft-deprecated for `ies`. `r lifecycle::badge("deprecated")`}
 #'   \item{`%`}{A literal '%'.}
 #' }
 #'
@@ -36,9 +36,9 @@
 #' @export
 #'
 #' @examples
-#' message_chk("there %r %n", " problem director%y%s")
-#' message_chk("there %r %n", " problem director%y%s", n = 1)
-#' message_chk("There %r %n", " problem director%y%s.", n = 3)
+#' message_chk("there %r %n", " problem director%ies")
+#' message_chk("there %r %n", " problem director%ies", n = 1)
+#' message_chk("There %r %n", " problem director%ies.", n = 3)
 #' message_chk("there %r %n problem class%es", n = 1)
 #' message_chk("there %r %n problem class%es", n = 3)
 #' message_chk("%n%% of value%s", n = 2)
@@ -77,8 +77,37 @@ replace_types_chk <- function(string, n) {
   if (!length(found)) {
     return(string)
   }
+  if ("%y" %in% found) {
+    user_env <- caller_user_env()
+    deprecate_soft(
+      "0.11.1",
+      what = I("The `%y` type in `message_chk()`"),
+      with = I("`%ies`"),
+      id = "chk_message_chk_y",
+      user_env = user_env
+    )
+  }
   regmatches(string, matches) <- list(unname(types[found]))
   string
+}
+
+# Find the first caller frame outside the chk namespace so deprecate_soft()
+# distinguishes direct user calls (including via err/wrn/msg/abort_chk) from
+# indirect calls inside another package.
+caller_user_env <- function() {
+  ns <- topenv(environment())
+  i <- 1L
+  repeat {
+    env <- caller_env(i)
+    if (
+      !identical(topenv(env), ns) ||
+        identical(env, globalenv()) ||
+        identical(env, emptyenv())
+    ) {
+      return(env)
+    }
+    i <- i + 1L
+  }
 }
 
 #' Stop, Warning and Message Messages
