@@ -12,7 +12,8 @@ vld_function(x, formals = NULL)
 \arguments{
 \item{x}{The object to check.}
 
-\item{formals}{A count of the number of formal arguments.}
+\item{formals}{A flag specifying whether the function must (\code{TRUE}) or
+must not (\code{FALSE}) have formal arguments, or \code{NULL} to not check them.}
 
 \item{x_name}{A string of the name of object x or NULL.}
 }
@@ -25,7 +26,15 @@ The \code{vld_} function returns a flag indicating whether the test was met.
 \description{
 Checks if is a function using
 
-\code{is.function(x) && (is.null(formals) || length(formals(x)) == formals)}
+\code{is.function(x) && (is.null(formals) || (length(formals(x)) > 0) == formals)}
+}
+\details{
+If \code{formals = TRUE} the function must have at least one formal argument
+and if \code{formals = FALSE} it must have none.
+Primitive functions such as \code{c()} and \code{sum()} have no formal arguments.
+
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Passing a count of the number of formal
+arguments to \code{formals} is soft-deprecated.
 }
 \section{Functions}{
 \itemize{
@@ -35,10 +44,14 @@ Checks if is a function using
 \examples{
 # chk_function
 chk_function(mean)
+chk_function(mean, formals = TRUE)
+try(chk_function(mean, formals = FALSE))
 try(chk_function(1))
 # vld_function
 vld_function(mean)
 vld_function(function(x) x)
+vld_function(function(x) x, formals = TRUE)
+vld_function(function() 1, formals = TRUE)
 vld_function(1)
 vld_function(list(1))
 }

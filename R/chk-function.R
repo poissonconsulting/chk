@@ -3,7 +3,15 @@
 #' @description
 #' Checks if is a function using
 #'
-#' `is.function(x) && (is.null(formals) || length(formals(x)) == formals)`
+#' `is.function(x) && (is.null(formals) || (length(formals(x)) > 0) == formals)`
+#'
+#' @details
+#' If `formals = TRUE` the function must have at least one formal argument
+#' and if `formals = FALSE` it must have none.
+#' Primitive functions such as `c()` and `sum()` have no formal arguments.
+#'
+#' `r lifecycle::badge("deprecated")` Passing a count of the number of formal
+#' arguments to `formals` is soft-deprecated.
 #'
 #' @inheritParams params
 #' @inherit params return
@@ -20,10 +28,13 @@
 #' @examples
 #' # chk_function
 #' chk_function(mean)
+#' chk_function(mean, formals = TRUE)
+#' try(chk_function(mean, formals = FALSE))
 #' try(chk_function(1))
 #' @export
 chk_function <- function(x, formals = NULL, x_name = NULL) {
-  if (vld_function(x, formals)) {
+  deprecate_count_formals(formals, "chk_function")
+  if (vld_function_impl(x, formals)) {
     return(invisible(x))
   }
   if (is.null(x_name)) {
@@ -31,6 +42,22 @@ chk_function <- function(x, formals = NULL, x_name = NULL) {
   }
   if (!is.function(x)) {
     abort_chk(x_name, " must be a function", x = x, formals = formals)
+  }
+  if (vld_true(formals)) {
+    abort_chk(
+      x_name,
+      " must have formal arguments",
+      x = x,
+      formals = formals
+    )
+  }
+  if (vld_false(formals)) {
+    abort_chk(
+      x_name,
+      " must not have formal arguments",
+      x = x,
+      formals = formals
+    )
   }
   abort_chk(
     x_name,
@@ -50,9 +77,39 @@ chk_function <- function(x, formals = NULL, x_name = NULL) {
 #' # vld_function
 #' vld_function(mean)
 #' vld_function(function(x) x)
+#' vld_function(function(x) x, formals = TRUE)
+#' vld_function(function() 1, formals = TRUE)
 #' vld_function(1)
 #' vld_function(list(1))
 #' @export
 vld_function <- function(x, formals = NULL) {
-  is.function(x) && (is.null(formals) || length(formals(x)) == formals)
+  deprecate_count_formals(formals, "vld_function")
+  vld_function_impl(x, formals)
+}
+
+vld_function_impl <- function(x, formals) {
+  if (!is.function(x)) {
+    return(FALSE)
+  }
+  if (is.null(formals)) {
+    return(TRUE)
+  }
+  if (vld_flag(formals)) {
+    return((length(formals(x)) > 0L) == formals)
+  }
+  length(formals(x)) == formals
+}
+
+deprecate_count_formals <- function(formals, fun) {
+  if (is.null(formals) || vld_flag(formals)) {
+    return(invisible())
+  }
+  user_env <- caller_env(2)
+  deprecate_soft(
+    "0.12.0",
+    what = paste0(fun, "(formals = 'must be a flag or NULL')"),
+    details = "Passing a count of the number of formal arguments is deprecated.",
+    id = "chk_function_formals",
+    user_env = user_env
+  )
 }

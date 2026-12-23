@@ -53,10 +53,27 @@ test_that("vld_function", {
   expect_true(vld_function(c))
   expect_true(vld_function(function() {}))
   expect_false(vld_function(1))
+})
+
+test_that("vld_function with flag formals", {
+  expect_true(vld_function(function() {}, formals = FALSE))
+  expect_false(vld_function(function() {}, formals = TRUE))
+  expect_true(vld_function(function(x = 1) {}, formals = TRUE))
+  expect_false(vld_function(function(x = 1) {}, formals = FALSE))
+  expect_true(vld_function(function(x = 1, y = 3) {}, formals = TRUE))
+  expect_true(vld_function(function(...) {}, formals = TRUE))
+  expect_false(vld_function(1, formals = TRUE))
+  expect_false(vld_function(1, formals = FALSE))
+})
+
+test_that("vld_function with count formals", {
+  rlang::local_options(lifecycle_verbosity = "quiet")
+
   expect_true(vld_function(function() {}, formals = 0))
   expect_false(vld_function(function() {}, formals = 1))
   expect_true(vld_function(function(x = 1) {}, formals = 1))
   expect_false(vld_function(function(x = 1, y = 3) {}, formals = 1))
+  expect_true(vld_function(function(x = 1, y = 3) {}, formals = 2L))
 })
 
 test_that("chk_function", {
@@ -67,10 +84,52 @@ test_that("chk_function", {
     chk_function(1, x_name = "Function()"),
     "^Function[(][)] must be a function[.]$"
   )
+})
+
+test_that("chk_function with flag formals", {
+  expect_invisible(chk_function(mean, formals = TRUE))
+  expect_invisible(chk_function(function() {}, formals = FALSE))
+  expect_chk_error(
+    chk_function(function() {}, formals = TRUE, x_name = "`fun`"),
+    "^`fun` must have formal arguments[.]$"
+  )
+  expect_chk_error(
+    chk_function(mean, formals = FALSE),
+    "^`mean` must not have formal arguments[.]$"
+  )
+  expect_chk_error(
+    chk_function(1, formals = TRUE),
+    "^`1` must be a function[.]$"
+  )
+})
+
+test_that("chk_function with count formals", {
+  rlang::local_options(lifecycle_verbosity = "quiet")
+
+  expect_invisible(chk_function(mean, formals = 2))
   expect_chk_error(
     chk_function(mean, formals = 3),
     "^`mean` must have 3 formal arguments [(]not 2[)][.]$"
   )
+})
+
+test_that("count formals is soft-deprecated in chk_function and vld_function", {
+  lifecycle::expect_deprecated(
+    chk_function(mean, formals = 2),
+    "must be a flag"
+  )
+  lifecycle::expect_deprecated(
+    vld_function(mean, formals = 2),
+    "must be a flag"
+  )
+})
+
+test_that("flag and NULL formals are not deprecated", {
+  rlang::local_options(lifecycle_verbosity = "warning")
+
+  expect_no_warning(chk_function(mean))
+  expect_no_warning(chk_function(mean, formals = TRUE))
+  expect_no_warning(vld_function(mean, formals = FALSE))
 })
 
 test_that("vld_scalar", {
