@@ -54,7 +54,7 @@ Other file_checkers:
 # chk_file
 try(chk_file(tempfile()))
 #> Error in eval(expr, envir) : 
-#>   `tempfile()` must specify an existing file ('/tmp/Rtmp1kUDwD/file19164a961104' can't be found).
+#>   `tempfile()` must specify an existing file ('/tmp/Rtmp7PbDcG/file1b26175c7aec' can't be found).
 # vld_file
 vld_file(tempfile())
 #> [1] FALSE

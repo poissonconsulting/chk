@@ -1007,8 +1007,8 @@ preserving the order of those values.</p>
 <h3 id="class-checkers">Class Checkers<a class="anchor" aria-label="anchor" href="#class-checkers"></a>
 </h3>
 <p>Check if the function input belongs to a class or type.</p>
-<p>These functions check if <code>x</code> is an S3, S4, R6 or S7 object
-of the specified class.</p>
+<p>These functions check if <code>x</code> is an S3, S4, R6, or S7
+object of the specified class.</p>
 <table class="table">
 <colgroup>
 <col width="33%">
@@ -1021,33 +1021,69 @@ of the specified class.</p>
 <tbody>
 <tr class="odd">
 <td align="left"><code>chk_s3_class(x, class)</code></td>
-<td align="left"><code>!isS4(x) &amp;&amp; inherits(x, class)</code></td>
+<td align="left"><code>inherits(x, class) &amp;&amp; !isS4(x) &amp;&amp; !inherits(x, "R6")</code></td>
 </tr>
 <tr class="even">
+<td align="left"><code>chk_s3_class_strict(x, class)</code></td>
+<td align="left"><code>inherits(x, class) &amp;&amp; is.object(x) &amp;&amp; !isS4(x) &amp;&amp; !inherits(x, "R6") &amp;&amp; !inherits(x, "S7_object")</code></td>
+</tr>
+<tr class="odd">
 <td align="left"><code>chk_s4_class(x, class)</code></td>
 <td align="left"><code>isS4(x) &amp;&amp; methods::is(x, class)</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><code>chk_r6_class(x, class)</code></td>
 <td align="left"><code>inherits(x, "R6") &amp;&amp; inherits(x, class)</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><code>chk_s7_class(x, class)</code></td>
 <td align="left"><code>inherits(x, "S7_object") &amp;&amp; inherits(x, class)</code></td>
 </tr>
 </tbody>
 </table>
-<p><code><a href="../reference/chk_is.html">chk_is()</a></code> checks if x inherits from a specified class,
-regardless of whether it is an S3 or S4 object.</p>
+<p>The checkers assign each object to a single class system.</p>
+<ul>
+<li>R5 (reference class) objects count as S4 because <code><a href="https://rdrr.io/r/base/isS4.html" class="external-link">isS4()</a></code>
+is <code>TRUE</code> for them.</li>
+<li>
+<a href="https://adv-r.hadley.nz/base-types.html" class="external-link">Base objects</a>,
+such as a numeric vector, and S7 objects count as S3 for
+<code><a href="../reference/chk_s3_class.html">chk_s3_class()</a></code>.</li>
+<li>
+<code><a href="../reference/chk_s3_class_strict.html">chk_s3_class_strict()</a></code> only accepts S3 objects with a
+class attribute, which excludes base objects and S7 objects.</li>
+</ul>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/chk_s3_class.html">vld_s3_class</a></span><span class="op">(</span><span class="fl">1</span>, <span class="st">"numeric"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] TRUE</span></span>
+<span><span class="fu"><a href="../reference/chk_s3_class_strict.html">vld_s3_class_strict</a></span><span class="op">(</span><span class="fl">1</span>, <span class="st">"numeric"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] FALSE</span></span>
+<span><span class="fu"><a href="../reference/chk_s3_class_strict.html">vld_s3_class_strict</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>, <span class="st">"factor"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] TRUE</span></span>
+<span></span>
+<span><span class="va">account</span> <span class="op">&lt;-</span> <span class="kw">setRefClass</span><span class="op">(</span><span class="st">"account"</span>, fields <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>balance <span class="op">=</span> <span class="st">"numeric"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/chk_s3_class.html">vld_s3_class</a></span><span class="op">(</span><span class="va">account</span><span class="op">$</span><span class="fu">new</span><span class="op">(</span>balance <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>, <span class="st">"account"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] FALSE</span></span>
+<span><span class="fu"><a href="../reference/chk_s4_class.html">vld_s4_class</a></span><span class="op">(</span><span class="va">account</span><span class="op">$</span><span class="fu">new</span><span class="op">(</span>balance <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>, <span class="st">"account"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
+<p><code><a href="../reference/chk_is.html">chk_is()</a></code> and <code><a href="../reference/chk_class.html">chk_class()</a></code> check if
+<code>x</code> inherits from a specified class, regardless of its class
+system.</p>
 <table class="table">
 <thead><tr class="header">
 <th align="left">Function</th>
 <th align="left">Code</th>
 </tr></thead>
-<tbody><tr class="odd">
+<tbody>
+<tr class="odd">
 <td align="left"><code>chk_is(x, class)</code></td>
 <td align="left"><code>inherits(x, class)</code></td>
-</tr></tbody>
+</tr>
+<tr class="even">
+<td align="left"><code>chk_class(x, class)</code></td>
+<td align="left"><code>inherits(x, class)</code></td>
+</tr>
+</tbody>
 </table>
 </div>
 <div class="section level3">
@@ -1104,7 +1140,7 @@ entire object.</p>
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/chk_not_empty.html">vld_not_empty</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="co"># FALSE</span></span>
 <span><span class="co">#&gt; [1] FALSE</span></span>
 <span><span class="fu"><a href="../reference/chk_not_empty.html">vld_not_empty</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="co"># FALSE</span></span>
@@ -1141,7 +1177,7 @@ there are no duplicates elements in a vector.</p>
 <td align="left"><code>!anyDuplicated(x, incomparables = incomparables)</code></td>
 </tr></tbody>
 </table>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/chk_unique.html">vld_unique</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">4</span><span class="op">)</span><span class="op">)</span> <span class="co"># TRUE</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span>
 <span><span class="fu"><a href="../reference/chk_unique.html">vld_unique</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">4</span><span class="op">)</span><span class="op">)</span> <span class="co"># FALSE</span></span>
@@ -1165,7 +1201,7 @@ frames.</p>
 <td align="left"><code>length(x) &gt;= length &amp;&amp; length(x) &lt;= upper</code></td>
 </tr></tbody>
 </table>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/chk_length.html">vld_length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">3</span><span class="op">)</span>, length <span class="op">=</span> <span class="fl">2</span>, upper <span class="op">=</span> <span class="fl">5</span><span class="op">)</span> <span class="co"># TRUE</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span>
 <span><span class="fu"><a href="../reference/chk_length.html">vld_length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"a"</span>, <span class="st">"b"</span><span class="op">)</span>, length <span class="op">=</span> <span class="fl">3</span><span class="op">)</span> <span class="co"># FALSE</span></span>
@@ -1189,7 +1225,7 @@ frames.</p>
 <span><span class="co">#&gt; [1] FALSE</span></span></code></pre></div>
 <p>Another useful function is <code><a href="../reference/chk_compatible_lengths.html">chk_compatible_lengths()</a></code>.
 This function helps to check vectors could be ‘strictly recycled’.</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">integer</a></span><span class="op">(</span><span class="fl">0</span><span class="op">)</span></span>
 <span><span class="va">b</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">numeric</a></span><span class="op">(</span><span class="fl">0</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/chk_compatible_lengths.html">vld_compatible_lengths</a></span><span class="op">(</span><span class="va">a</span>, <span class="va">b</span><span class="op">)</span> <span class="co"># TRUE</span></span>
@@ -1236,7 +1272,7 @@ in your main data frame.</p>
 <td align="left"><code>identical(nrow(x), nrow(merge(x, unique(y[if (is.null(names(by))) by else names(by)]), by = by)))</code></td>
 </tr></tbody>
 </table>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">3</span><span class="op">)</span>, value_x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">3</span><span class="op">)</span>, value_y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"D"</span>, <span class="st">"E"</span>, <span class="st">"F"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/chk_join.html">vld_join</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, by <span class="op">=</span> <span class="st">"id"</span><span class="op">)</span> <span class="co"># TRUE</span></span>

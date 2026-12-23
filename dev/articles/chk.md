@@ -171,9 +171,14 @@ script illustrates the general template to use when developing your own
 The
 [`abort_chk()`](https://poissonconsulting.github.io/chk/dev/reference/abort_chk.md)
 function converts multiple arguments to a string using
-`paste0(..., collapse = '')` and provides number sensitive
-`sprintf`-like types. By default it also capitalizes the first character
-and adds a missing period.
+`paste0(..., collapse = '')`. By default it also capitalizes the first
+character and adds a missing period.
+
+If `n` is supplied it replaces number sensitive `sprintf`-like types
+such as `%n`, `%r`, `%s`, `%es`, and `%ies`. The types, which are listed
+in
+[`?message_chk`](https://poissonconsulting.github.io/chk/dev/reference/message_chk.md),
+all use the same value of `n`.
 
 ``` r
 
@@ -183,4 +188,7 @@ abort_chk("There %r %n problem director%ies.", n = 1)
 abort_chk("there %r %n ", "problem director%ies", n = 2)
 #> Error:
 #> ! There are 2 problem directories.
+abort_chk("%n%% of class%es %r missing", n = 2)
+#> Error:
+#> ! 2% of classes are missing.
 ```

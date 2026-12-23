@@ -646,23 +646,54 @@ vld_orderset(c("A", "C"), c("A", "B", "C", "D")) # TRUE
 
 Check if the function input belongs to a class or type.
 
-These functions check if `x` is an S3, S4, R6 or S7 object of the
+These functions check if `x` is an S3, S4, R6, or S7 object of the
 specified class.
 
-| Function                 | Code                                             |
-|:-------------------------|:-------------------------------------------------|
-| `chk_s3_class(x, class)` | `!isS4(x) && inherits(x, class)`                 |
-| `chk_s4_class(x, class)` | `isS4(x) && methods::is(x, class)`               |
-| `chk_r6_class(x, class)` | `inherits(x, "R6") && inherits(x, class)`        |
+| Function | Code |
+|:---|:---|
+| `chk_s3_class(x, class)` | `inherits(x, class) && !isS4(x) && !inherits(x, "R6")` |
+| `chk_s3_class_strict(x, class)` | `inherits(x, class) && is.object(x) && !isS4(x) && !inherits(x, "R6") && !inherits(x, "S7_object")` |
+| `chk_s4_class(x, class)` | `isS4(x) && methods::is(x, class)` |
+| `chk_r6_class(x, class)` | `inherits(x, "R6") && inherits(x, class)` |
 | `chk_s7_class(x, class)` | `inherits(x, "S7_object") && inherits(x, class)` |
 
-[`chk_is()`](https://poissonconsulting.github.io/chk/dev/reference/chk_is.md)
-checks if x inherits from a specified class, regardless of whether it is
-an S3 or S4 object.
+The checkers assign each object to a single class system.
 
-| Function           | Code                 |
-|:-------------------|:---------------------|
-| `chk_is(x, class)` | `inherits(x, class)` |
+- R5 (reference class) objects count as S4 because
+  [`isS4()`](https://rdrr.io/r/base/isS4.html) is `TRUE` for them.
+- [Base objects](https://adv-r.hadley.nz/base-types.html), such as a
+  numeric vector, and S7 objects count as S3 for
+  [`chk_s3_class()`](https://poissonconsulting.github.io/chk/dev/reference/chk_s3_class.md).
+- [`chk_s3_class_strict()`](https://poissonconsulting.github.io/chk/dev/reference/chk_s3_class_strict.md)
+  only accepts S3 objects with a class attribute, which excludes base
+  objects and S7 objects.
+
+``` r
+
+vld_s3_class(1, "numeric")
+#> [1] TRUE
+vld_s3_class_strict(1, "numeric")
+#> [1] FALSE
+vld_s3_class_strict(factor(1), "factor")
+#> [1] TRUE
+
+account <- setRefClass("account", fields = list(balance = "numeric"))
+vld_s3_class(account$new(balance = 1), "account")
+#> [1] FALSE
+vld_s4_class(account$new(balance = 1), "account")
+#> [1] TRUE
+```
+
+[`chk_is()`](https://poissonconsulting.github.io/chk/dev/reference/chk_is.md)
+and
+[`chk_class()`](https://poissonconsulting.github.io/chk/dev/reference/chk_class.md)
+check if `x` inherits from a specified class, regardless of its class
+system.
+
+| Function              | Code                 |
+|:----------------------|:---------------------|
+| `chk_is(x, class)`    | `inherits(x, class)` |
+| `chk_class(x, class)` | `inherits(x, class)` |
 
 ### REGEX Checker
 

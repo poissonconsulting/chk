@@ -19,7 +19,10 @@ abort_chk(..., n = NULL, tidy = TRUE, call = rlang::caller_call(2))
 
 - n:
 
-  The value of n for converting `sprintf`-like types.
+  The number to use as n when converting the `sprintf`-like types
+  described in
+  [`message_chk()`](https://poissonconsulting.github.io/chk/dev/reference/message_chk.md),
+  or `NULL` to leave them as is.
 
 - tidy:
 

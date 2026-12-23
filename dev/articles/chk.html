@@ -225,16 +225,23 @@ script illustrates the general template to use when developing your own
 <code>abort_chk()</code><a class="anchor" aria-label="anchor" href="#abort_chk"></a>
 </h3>
 <p>The <code><a href="../reference/abort_chk.html">abort_chk()</a></code> function converts multiple arguments to
-a string using <code>paste0(..., collapse = '')</code> and provides
-number sensitive <code>sprintf</code>-like types. By default it also
-capitalizes the first character and adds a missing period.</p>
+a string using <code>paste0(..., collapse = '')</code>. By default it
+also capitalizes the first character and adds a missing period.</p>
+<p>If <code>n</code> is supplied it replaces number sensitive
+<code>sprintf</code>-like types such as <code>%n</code>,
+<code>%r</code>, <code>%s</code>, <code>%es</code>, and
+<code>%ies</code>. The types, which are listed in
+<code><a href="../reference/message_chk.html">?message_chk</a></code>, all use the same value of <code>n</code>.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/abort_chk.html">abort_chk</a></span><span class="op">(</span><span class="st">"There %r %n problem director%ies."</span>, n <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;">:</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> There is 1 problem directory.</span></span>
 <span><span class="fu"><a href="../reference/abort_chk.html">abort_chk</a></span><span class="op">(</span><span class="st">"there %r %n "</span>, <span class="st">"problem director%ies"</span>, n <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;">:</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> There are 2 problem directories.</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> There are 2 problem directories.</span></span>
+<span><span class="fu"><a href="../reference/abort_chk.html">abort_chk</a></span><span class="op">(</span><span class="st">"%n%% of class%es %r missing"</span>, n <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;">:</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> 2% of classes are missing.</span></span></code></pre></div>
 </div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

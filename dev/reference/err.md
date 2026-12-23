@@ -34,7 +34,10 @@ msg(..., n = NULL, tidy = TRUE, .subclass = NULL, class = NULL)
 
 - n:
 
-  The value of n for converting `sprintf`-like types.
+  The number to use as n when converting the `sprintf`-like types
+  described in
+  [`message_chk()`](https://poissonconsulting.github.io/chk/dev/reference/message_chk.md),
+  or `NULL` to leave them as is.
 
 - tidy:
 

@@ -79,6 +79,49 @@ returns the original object if successful so it can used in pipes.</p>
 <ul><li><p><code>vld_s4_class()</code>: Validate Inherits from S4 Class</p></li>
 </ul></div>
     <div class="section level2">
+    <h2 id="class-systems">Class systems<a class="anchor" aria-label="anchor" href="#class-systems"></a></h2>
+
+
+<p>The class checkers assign each object to a single class system as follows.</p>
+<dl><dt>S4</dt>
+<dd><p>Objects for which <code><a href="https://rdrr.io/r/base/isS4.html" class="external-link">isS4()</a></code> is <code>TRUE</code>.
+This includes R5 (reference class) objects.</p></dd>
+
+<dt>R6</dt>
+<dd><p>Objects which inherit from the class <code>'R6'</code>.</p></dd>
+
+<dt>S7</dt>
+<dd><p>Objects which inherit from the class <code>'S7_object'</code>.</p></dd>
+
+<dt>S3</dt>
+<dd><p>All other objects.
+This includes <a href="https://adv-r.hadley.nz/base-types.html" class="external-link">base objects</a>,
+such as a numeric vector, which have no class attribute.</p></dd>
+
+
+</dl><p>Each class checker accepts objects from the following class systems.</p>
+<dl><dt><code><a href="chk_s3_class.html">chk_s3_class()</a></code></dt>
+<dd><p>S3 and S7 (and therefore base objects).</p></dd>
+
+<dt><code><a href="chk_s3_class_strict.html">chk_s3_class_strict()</a></code></dt>
+<dd><p>S3 objects with a class attribute
+(not base objects).</p></dd>
+
+<dt><code>chk_s4_class()</code></dt>
+<dd><p>S4 (and therefore R5).</p></dd>
+
+<dt><code><a href="chk_r6_class.html">chk_r6_class()</a></code></dt>
+<dd><p>R6.</p></dd>
+
+<dt><code><a href="chk_s7_class.html">chk_s7_class()</a></code></dt>
+<dd><p>S7.</p></dd>
+
+<dt><code><a href="chk_is.html">chk_is()</a></code> and <code><a href="chk_class.html">chk_class()</a></code></dt>
+<dd><p>All.</p></dd>
+
+
+</dl></div>
+    <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><code><a href="https://rdrr.io/r/methods/is.html" class="external-link">methods::is()</a></code></p>
 <p>For more details about the use of this function,
