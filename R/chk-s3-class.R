@@ -5,9 +5,30 @@
 #'
 #' `inherits(x, class) && !isS4(x) && !inherits(x, "R6")`
 #'
-#' @details
-#' Note that [base objects](https://adv-r.hadley.nz/base-types.html) and S7
-#' classes are considered S3 objects.
+#' @section Class systems:
+#' The class checkers assign each object to a single class system as follows.
+#'
+#' \describe{
+#'   \item{S4}{Objects for which [isS4()] is `TRUE`.
+#'   This includes R5 (reference class) objects.}
+#'   \item{R6}{Objects which inherit from the class `'R6'`.}
+#'   \item{S7}{Objects which inherit from the class `'S7_object'`.}
+#'   \item{S3}{All other objects.
+#'   This includes [base objects](https://adv-r.hadley.nz/base-types.html),
+#'   such as a numeric vector, which have no class attribute.}
+#' }
+#'
+#' Each class checker accepts objects from the following class systems.
+#'
+#' \describe{
+#'   \item{[chk_s3_class()]}{S3 and S7 (and therefore base objects).}
+#'   \item{[chk_s3_class_strict()]}{S3 objects with a class attribute
+#'   (not base objects).}
+#'   \item{[chk_s4_class()]}{S4 (and therefore R5).}
+#'   \item{[chk_r6_class()]}{R6.}
+#'   \item{[chk_s7_class()]}{S7.}
+#'   \item{[chk_is()] and [chk_class()]}{All.}
+#' }
 #'
 #' @inheritParams params
 #' @inherit params return
