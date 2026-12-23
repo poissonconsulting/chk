@@ -66,6 +66,34 @@ test_that("vld_function with flag formals", {
   expect_false(vld_function(1, formals = FALSE))
 })
 
+test_that("vld_function with flag formals counts arguments of primitives", {
+  expect_true(vld_function(sum, formals = TRUE))
+  expect_false(vld_function(sum, formals = FALSE))
+  expect_true(vld_function(c, formals = TRUE))
+  expect_true(vld_function(length, formals = TRUE))
+  expect_invisible(chk_function(sum, formals = TRUE))
+  expect_no_warning(expect_false(vld_function(`[`, formals = TRUE)))
+  expect_no_warning(expect_true(vld_function(`[`, formals = FALSE)))
+  expect_chk_error(
+    chk_function(sum, formals = FALSE),
+    "^`sum` must not have formal arguments[.]$"
+  )
+})
+
+test_that("chk_function and vld_function error if formals is not valid", {
+  rlang::local_options(lifecycle_verbosity = "warning")
+
+  msg <- "^`formals` must be a flag or NULL[.]$"
+  expect_error(chk_function(mean, formals = NA), msg)
+  expect_error(chk_function(mean, formals = c(TRUE, FALSE)), msg)
+  expect_error(chk_function(mean, formals = "1"), msg)
+  expect_error(chk_function(mean, formals = -1), msg)
+  expect_error(chk_function(mean, formals = 1.5), msg)
+  expect_error(vld_function(mean, formals = NA), msg)
+  expect_error(vld_function(1, formals = c(1, 2)), msg)
+  expect_no_warning(try(chk_function(mean, formals = NA), silent = TRUE))
+})
+
 test_that("vld_function with count formals", {
   rlang::local_options(lifecycle_verbosity = "quiet")
 

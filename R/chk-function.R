@@ -3,12 +3,13 @@
 #' @description
 #' Checks if is a function using
 #'
-#' `is.function(x) && (is.null(formals) || (length(formals(x)) > 0) == formals)`
+#' `is.function(x) && (is.null(formals) || (length(formals(args(x))) > 0) == formals)`
 #'
 #' @details
 #' If `formals = TRUE` the function must have at least one formal argument
 #' and if `formals = FALSE` it must have none.
-#' Primitive functions such as `c()` and `sum()` have no formal arguments.
+#' The arguments of primitive functions such as `sum()` are counted,
+#' except for those such as `[` for which [args()] returns `NULL`.
 #'
 #' `r lifecycle::badge("deprecated")` Passing a count of the number of formal
 #' arguments to `formals` is soft-deprecated.
@@ -29,6 +30,7 @@
 #' # chk_function
 #' chk_function(mean)
 #' chk_function(mean, formals = TRUE)
+#' chk_function(sum, formals = TRUE)
 #' try(chk_function(mean, formals = FALSE))
 #' try(chk_function(1))
 #' @export
@@ -95,6 +97,11 @@ vld_function_impl <- function(x, formals) {
     return(TRUE)
   }
   if (vld_flag(formals)) {
+    if (is.primitive(x)) {
+      # formals() is NULL for a primitive; args() warns and returns NULL
+      # for those without a recorded argument list such as `[`
+      x <- suppressWarnings(args(x))
+    }
     return((length(formals(x)) > 0L) == formals)
   }
   length(formals(x)) == formals
@@ -103,6 +110,9 @@ vld_function_impl <- function(x, formals) {
 deprecate_count_formals <- function(formals, fun) {
   if (is.null(formals) || vld_flag(formals)) {
     return(invisible())
+  }
+  if (!vld_count(formals)) {
+    err("`formals` must be a flag or NULL.", call = rlang::caller_call(2))
   }
   user_env <- caller_env(2)
   deprecate_soft(

@@ -26,12 +26,13 @@ The \code{vld_} function returns a flag indicating whether the test was met.
 \description{
 Checks if is a function using
 
-\code{is.function(x) && (is.null(formals) || (length(formals(x)) > 0) == formals)}
+\code{is.function(x) && (is.null(formals) || (length(formals(args(x))) > 0) == formals)}
 }
 \details{
 If \code{formals = TRUE} the function must have at least one formal argument
 and if \code{formals = FALSE} it must have none.
-Primitive functions such as \code{c()} and \code{sum()} have no formal arguments.
+The arguments of primitive functions such as \code{sum()} are counted,
+except for those such as \code{[} for which \code{\link[=args]{args()}} returns \code{NULL}.
 
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Passing a count of the number of formal
 arguments to \code{formals} is soft-deprecated.
@@ -45,6 +46,7 @@ arguments to \code{formals} is soft-deprecated.
 # chk_function
 chk_function(mean)
 chk_function(mean, formals = TRUE)
+chk_function(sum, formals = TRUE)
 try(chk_function(mean, formals = FALSE))
 try(chk_function(1))
 # vld_function

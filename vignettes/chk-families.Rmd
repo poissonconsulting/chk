@@ -315,7 +315,7 @@ Check if the function input is another function
 
 Function | Code
 :- | :------
-`chk_function` | `is.function(x) && (is.null(formals) || (length(formals(x)) > 0) == formals)`
+`chk_function` | `is.function(x) && (is.null(formals) || (length(formals(args(x))) > 0) == formals)`
 
 ```{r}
 vld_function(function(x) x) # TRUE
