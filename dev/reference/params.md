@@ -77,7 +77,7 @@ functions.
 
 - formals:
 
-  A count of the number of formal arguments.
+  **\[deprecated\]** A count of the number of formal arguments.
 
 - incomparables:
 

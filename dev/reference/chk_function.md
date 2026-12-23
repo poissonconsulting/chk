@@ -2,14 +2,14 @@
 
 Checks if is a function using
 
-`is.function(x) && (is.null(formals) || length(formals(x)) == formals)`
+`is.function(x)`
 
 ## Usage
 
 ``` r
-chk_function(x, formals = NULL, x_name = NULL)
+chk_function(x, formals = deprecated(), x_name = NULL)
 
-vld_function(x, formals = NULL)
+vld_function(x, formals = deprecated())
 ```
 
 ## Arguments
@@ -20,7 +20,7 @@ vld_function(x, formals = NULL)
 
 - formals:
 
-  A count of the number of formal arguments.
+  **\[deprecated\]** A count of the number of formal arguments.
 
 - x_name:
 
@@ -40,7 +40,6 @@ The `vld_` function returns a flag indicating whether the test was met.
 ## See also
 
 [`is.function()`](https://rdrr.io/r/base/is.function.html)
-[`formals()`](https://rdrr.io/r/base/formals.html)
 
 For more details about the use of this function, please read the article
 [`vignette("chk-families")`](https://poissonconsulting.github.io/chk/dev/articles/chk-families.md).

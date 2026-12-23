@@ -654,29 +654,23 @@ elements.</p>
 <h3 id="function-checker">Function Checker<a class="anchor" aria-label="anchor" href="#function-checker"></a>
 </h3>
 <p>Check if the function input is another function</p>
-<p><code>formals</code> refers to the count of the number of formal
-arguments</p>
 <table class="table">
-<colgroup>
-<col width="22%">
-<col width="77%">
-</colgroup>
 <thead><tr class="header">
 <th align="left">Function</th>
 <th align="left">Code</th>
 </tr></thead>
 <tbody><tr class="odd">
 <td align="left"><code>chk_function</code></td>
-<td align="left"><code>is.function(x) &amp;&amp; (is.null(formals) || length(formals(x)) == formals)</code></td>
+<td align="left"><code>is.function(x)</code></td>
 </tr></tbody>
 </table>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/chk_function.html">vld_function</a></span><span class="op">(</span><span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="va">x</span>, formals <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="co"># TRUE</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/chk_function.html">vld_function</a></span><span class="op">(</span><span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="va">x</span><span class="op">)</span> <span class="co"># TRUE</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span>
-<span><span class="fu"><a href="../reference/chk_function.html">vld_function</a></span><span class="op">(</span><span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span> <span class="va">x</span> <span class="op">+</span> <span class="va">y</span>, formals <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="co"># FALSE</span></span>
-<span><span class="co">#&gt; [1] FALSE</span></span>
-<span><span class="fu"><a href="../reference/chk_function.html">vld_function</a></span><span class="op">(</span><span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span> <span class="va">x</span> <span class="op">+</span> <span class="va">y</span>, formals <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="co"># TRUE</span></span>
-<span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/chk_function.html">vld_function</a></span><span class="op">(</span><span class="va">mean</span><span class="op">)</span> <span class="co"># TRUE</span></span>
+<span><span class="co">#&gt; [1] TRUE</span></span>
+<span><span class="fu"><a href="../reference/chk_function.html">vld_function</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span> <span class="co"># FALSE</span></span>
+<span><span class="co">#&gt; [1] FALSE</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="name-checkers">Name Checkers<a class="anchor" aria-label="anchor" href="#name-checkers"></a>

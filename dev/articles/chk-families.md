@@ -390,20 +390,18 @@ vld_all(c(TRUE, TRUE, FALSE), chk_lgl) # FALSE
 
 Check if the function input is another function
 
-`formals` refers to the count of the number of formal arguments
-
-| Function | Code |
-|:---|:---|
-| `chk_function` | `is.function(x) && (is.null(formals) || length(formals(x)) == formals)` |
+| Function       | Code             |
+|:---------------|:-----------------|
+| `chk_function` | `is.function(x)` |
 
 ``` r
 
-vld_function(function(x) x, formals = 1) # TRUE
+vld_function(function(x) x) # TRUE
 #> [1] TRUE
-vld_function(function(x, y) x + y, formals = 1) # FALSE
+vld_function(mean) # TRUE
+#> [1] TRUE
+vld_function(1) # FALSE
 #> [1] FALSE
-vld_function(function(x, y) x + y, formals = 2) # TRUE
-#> [1] TRUE
 ```
 
 ### Name Checkers
