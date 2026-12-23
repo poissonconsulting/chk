@@ -142,9 +142,9 @@ subclass <code>'chk_error'</code>.</p>
 <div class="section level3">
 <h3 id="vld_-functions">2. <code>vld_</code> Functions<a class="anchor" aria-label="anchor" href="#vld_-functions"></a>
 </h3>
-<p>Each <code>chk_</code> function has a matching <code>vld_</code>
-function which returns a flag indicating whether the object passed the
-check.</p>
+<p>Almost every <code>chk_</code> function has a matching
+<code>vld_</code> function which returns a flag indicating whether the
+object passed the check.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/chk_flag.html">vld_flag</a></span><span class="op">(</span><span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span>
@@ -162,7 +162,22 @@ error messages.</p>
 </h3>
 <p>The <code>check_</code> functions are more complex than the
 <code>chk_</code> functions, which makes them slower but makes doing
-some general tests easier.</p>
+some general tests easier. For example, <code><a href="../reference/check_data.html">check_data()</a></code> checks
+the columns, types, values, number of rows, and key of a data frame in a
+single call. In the <code>values</code> argument, a single value
+specifies the type of a column without missing values and two values
+also specify its range.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>id <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, mass <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2.5</span>, <span class="fl">3.1</span>, <span class="fl">12</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/check_data.html">check_data</a></span><span class="op">(</span><span class="va">data</span>, values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>id <span class="op">=</span> <span class="fl">1L</span>, mass <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">20</span><span class="op">)</span><span class="op">)</span>, key <span class="op">=</span> <span class="st">"id"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/check_data.html">check_data</a></span><span class="op">(</span><span class="va">data</span>, values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>id <span class="op">=</span> <span class="fl">1L</span>, mass <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `check_values()`:</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> `data$mass` must have values between 0 and 10.</span></span>
+<span><span class="fu"><a href="../reference/check_data.html">check_data</a></span><span class="op">(</span><span class="va">data</span>, values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>id <span class="op">=</span> <span class="fl">1L</span>, length <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `check_data()`:</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> `names(data)` must include 'length'.</span></span></code></pre></div>
+<p>The functions of each type are described in
+<code><a href="../articles/chk-families.html">vignette("chk-families")</a></code>.</p>
 </div>
 </div>
 <div class="section level2">
@@ -172,7 +187,7 @@ some general tests easier.</p>
 functions. Consequently, when constructing an error message they use the
 name of the object that they received as this is expected to be the name
 of the argument.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fun1</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="../reference/chk_whole_number.html">chk_whole_number</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span>  <span class="co"># use x</span></span>
@@ -185,7 +200,7 @@ of the argument.</p>
 <span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> `x` must be a whole number (non-missing integer scalar or double equivalent).</span></span></code></pre></div>
 <p>If this is not the case, developers can provide a different name
 using the <code>x_name</code> argument.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="cn">NA</span></span>
 <span><span class="fu"><a href="../reference/chk_flag.html">chk_flag</a></span><span class="op">(</span><span class="va">x</span>, x_name <span class="op">=</span> <span class="st">"`zzz`"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;">:</span></span></span>
@@ -201,14 +216,19 @@ they are as fast as possible.</p>
 </h2>
 <p>The <code><a href="../reference/chk_flag.html">chk_flag()</a></code> function illustrates the general
 structure of a <code>chk_</code> function.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">chk_flag</span></span>
-<span><span class="co">#&gt; function(x, x_name = NULL){</span></span>
-<span><span class="co">#&gt;   if(vld_flag(x)) return(invisible(x))</span></span>
-<span><span class="co">#&gt;   if(is.null(x_name))  x_name &lt;- deparse_backtick_chk(substitute(x))</span></span>
-<span><span class="co">#&gt;   abort_chk(x_name, " must be a flag (TRUE or FALSE)", x = x)</span></span>
+<span><span class="co">#&gt; function (x, x_name = NULL) </span></span>
+<span><span class="co">#&gt; {</span></span>
+<span><span class="co">#&gt;     if (vld_flag(x)) {</span></span>
+<span><span class="co">#&gt;         return(invisible(x))</span></span>
+<span><span class="co">#&gt;     }</span></span>
+<span><span class="co">#&gt;     if (is.null(x_name)) {</span></span>
+<span><span class="co">#&gt;         x_name &lt;- deparse_backtick_chk(substitute(x))</span></span>
+<span><span class="co">#&gt;     }</span></span>
+<span><span class="co">#&gt;     abort_chk(x_name, " must be a flag (TRUE or FALSE)", x = x)</span></span>
 <span><span class="co">#&gt; }</span></span>
-<span><span class="co">#&gt; &lt;bytecode: 0x7fe802835670&gt;</span></span>
+<span><span class="co">#&gt; &lt;bytecode: 0x5562c7e28028&gt;</span></span>
 <span><span class="co">#&gt; &lt;environment: namespace:chk&gt;</span></span></code></pre></div>
 <p>A <code>chk_</code> function initially checks the object (using its
 <code>vld_</code> partner) and if the object passes the check
@@ -232,7 +252,7 @@ also capitalizes the first character and adds a missing period.</p>
 <code>%r</code>, <code>%s</code>, <code>%es</code>, and
 <code>%ies</code>. The types, which are listed in
 <code><a href="../reference/message_chk.html">?message_chk</a></code>, all use the same value of <code>n</code>.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/abort_chk.html">abort_chk</a></span><span class="op">(</span><span class="st">"There %r %n problem director%ies."</span>, n <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;">:</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> There is 1 problem directory.</span></span>

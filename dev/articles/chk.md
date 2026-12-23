@@ -68,8 +68,8 @@ errors](https://rlang.r-lib.org/reference/abort.html) of subclass
 
 ### 2. `vld_` Functions
 
-Each `chk_` function has a matching `vld_` function which returns a flag
-indicating whether the object passed the check.
+Almost every `chk_` function has a matching `vld_` function which
+returns a flag indicating whether the object passed the check.
 
 ``` r
 
@@ -92,7 +92,28 @@ if (!vld_flag(NA)) abort_chk("`NA` is not TRUE or FALSE!!")
 ### 3. `check_` Functions
 
 The `check_` functions are more complex than the `chk_` functions, which
-makes them slower but makes doing some general tests easier.
+makes them slower but makes doing some general tests easier. For
+example,
+[`check_data()`](https://poissonconsulting.github.io/chk/dev/reference/check_data.md)
+checks the columns, types, values, number of rows, and key of a data
+frame in a single call. In the `values` argument, a single value
+specifies the type of a column without missing values and two values
+also specify its range.
+
+``` r
+
+data <- data.frame(id = 1:3, mass = c(2.5, 3.1, 12))
+check_data(data, values = list(id = 1L, mass = c(0, 20)), key = "id")
+check_data(data, values = list(id = 1L, mass = c(0, 10)))
+#> Error in `check_values()`:
+#> ! `data$mass` must have values between 0 and 10.
+check_data(data, values = list(id = 1L, length = 1))
+#> Error in `check_data()`:
+#> ! `names(data)` must include 'length'.
+```
+
+The functions of each type are described in
+[`vignette("chk-families")`](https://poissonconsulting.github.io/chk/dev/articles/chk-families.md).
 
 ## Using chk
 
@@ -142,12 +163,17 @@ function illustrates the general structure of a `chk_` function.
 ``` r
 
 chk_flag
-#> function(x, x_name = NULL){
-#>   if(vld_flag(x)) return(invisible(x))
-#>   if(is.null(x_name))  x_name <- deparse_backtick_chk(substitute(x))
-#>   abort_chk(x_name, " must be a flag (TRUE or FALSE)", x = x)
+#> function (x, x_name = NULL) 
+#> {
+#>     if (vld_flag(x)) {
+#>         return(invisible(x))
+#>     }
+#>     if (is.null(x_name)) {
+#>         x_name <- deparse_backtick_chk(substitute(x))
+#>     }
+#>     abort_chk(x_name, " must be a flag (TRUE or FALSE)", x = x)
 #> }
-#> <bytecode: 0x7fe802835670>
+#> <bytecode: 0x5562c7e28028>
 #> <environment: namespace:chk>
 ```
 

@@ -75,7 +75,7 @@
 <div class="section level2">
 <h2 id="demonstration">Demonstration<a class="anchor" aria-label="anchor" href="#demonstration"></a>
 </h2>
-<p><code>chk</code> provides simple commonly used checks as (<code>chk_</code> functions) which can be combined together for more complex checking.</p>
+<p><code>chk</code> provides simple commonly used checks (<code>chk_</code> functions) which can be combined together for more complex checking.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/poissonconsulting/chk" class="external-link">chk</a></span><span class="op">)</span></span>
 <span></span>
@@ -101,12 +101,24 @@
 <span><span class="fu">my_fun</span><span class="op">(</span><span class="cn">NA</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Error in `my_fun()`:</span></span>
 <span><span class="co">#&gt; ! `x` must be a flag (TRUE or FALSE).</span></span></code></pre></div>
+<p>Almost every <code>chk_</code> function has a matching <code>vld_</code> function that returns <code>TRUE</code> or <code>FALSE</code> instead of throwing an error.</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/chk_flag.html">vld_flag</a></span><span class="op">(</span><span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] TRUE</span></span>
+<span><span class="fu"><a href="reference/chk_flag.html">vld_flag</a></span><span class="op">(</span><span class="cn">NA</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] FALSE</span></span></code></pre></div>
+<p>The <code>check_</code> functions perform more complex checks, such as whether a data frame has the expected columns, types, and values.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/check_data.html">check_data</a></span><span class="op">(</span><span class="va">data</span>, values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1L</span>, <span class="fl">10L</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/check_data.html">check_data</a></span><span class="op">(</span><span class="va">data</span>, values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fl">1L</span>, y <span class="op">=</span> <span class="st">"a"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Error in `check_data()`:</span></span>
+<span><span class="co">#&gt; ! `names(data)` must include 'y'.</span></span></code></pre></div>
 <p>Error messages follow the <a href="https://style.tidyverse.org/errors.html" class="external-link">tidyverse style guide</a> while the errors themselves are <a href="https://rlang.r-lib.org/reference/abort.html" class="external-link">rlang errors</a> of class <code>chk_error</code>.</p>
 </div>
 <div class="section level2">
 <h2 id="information">Information<a class="anchor" aria-label="anchor" href="#information"></a>
 </h2>
-<p>For more information see the <a href="https://poissonconsulting.github.io/chk/articles/chk.html">Get Started</a> vignette.</p>
+<p>For more information see the <a href="https://poissonconsulting.github.io/chk/articles/chk.html">Get Started</a> vignette. The available functions are described by type in the <a href="https://poissonconsulting.github.io/chk/articles/chk-families.html">chk families</a> vignette.</p>
 </div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
@@ -115,7 +127,7 @@
 <h3 id="release">Release<a class="anchor" aria-label="anchor" href="#release"></a>
 </h3>
 <p>To install the release version from <a href="https://CRAN.R-project.org/package=chk" class="external-link">CRAN</a>.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"chk"</span><span class="op">)</span></span></code></pre></div>
 <p>The website for the release version is at <a href="https://poissonconsulting.github.io/chk/" class="uri">https://poissonconsulting.github.io/chk/</a>.</p>
 </div>
@@ -123,11 +135,11 @@
 <h3 id="development">Development<a class="anchor" aria-label="anchor" href="#development"></a>
 </h3>
 <p>To install the development version from <a href="https://github.com/poissonconsulting/chk" class="external-link">GitHub</a></p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("remotes")</span></span>
 <span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"poissonconsulting/chk"</span><span class="op">)</span></span></code></pre></div>
 <p>or from <a href="https://poissonconsulting.r-universe.dev/chk" class="external-link">r-universe</a>.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"chk"</span>, repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"https://poissonconsulting.r-universe.dev"</span>, <span class="st">"https://cloud.r-project.org"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
