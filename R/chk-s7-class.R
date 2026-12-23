@@ -19,6 +19,8 @@
 #' `'ClassName'`.
 #' S7 class objects are not accepted as `class`.
 #'
+#' @inheritSection chk_s3_class Class systems
+#'
 #' @inheritParams params
 #' @inherit params return
 #'

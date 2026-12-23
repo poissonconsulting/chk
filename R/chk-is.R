@@ -5,6 +5,8 @@
 #'
 #' `inherits(x, class)`
 #'
+#' @inheritSection chk_s3_class Class systems
+#'
 #' @inheritParams params
 #' @inherit params return
 #'

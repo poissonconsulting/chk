@@ -3,7 +3,9 @@
 #' @description
 #' Checks inherits strictly from S3 class using
 #'
-#' `is.object(x, class) && !isS4(x) && !inherits(x, "R6") && !inherits(x, "S7_object")`
+#' `inherits(x, class) && is.object(x) && !isS4(x) && !inherits(x, "R6") && !inherits(x, "S7_object")`
+#'
+#' @inheritSection chk_s3_class Class systems
 #'
 #' @inheritParams params
 #' @inherit params return

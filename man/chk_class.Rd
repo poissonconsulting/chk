@@ -32,6 +32,33 @@ Checks inherits from class using
 \item \code{vld_class()}: Validate Inherits from Class
 
 }}
+\section{Class systems}{
+
+The class checkers assign each object to a single class system as follows.
+
+\describe{
+\item{S4}{Objects for which \code{\link[=isS4]{isS4()}} is \code{TRUE}.
+This includes R5 (reference class) objects.}
+\item{R6}{Objects which inherit from the class \code{'R6'}.}
+\item{S7}{Objects which inherit from the class \code{'S7_object'}.}
+\item{S3}{All other objects.
+This includes \href{https://adv-r.hadley.nz/base-types.html}{base objects},
+such as a numeric vector, which have no class attribute.}
+}
+
+Each class checker accepts objects from the following class systems.
+
+\describe{
+\item{\code{\link[=chk_s3_class]{chk_s3_class()}}}{S3 and S7 (and therefore base objects).}
+\item{\code{\link[=chk_s3_class_strict]{chk_s3_class_strict()}}}{S3 objects with a class attribute
+(not base objects).}
+\item{\code{\link[=chk_s4_class]{chk_s4_class()}}}{S4 (and therefore R5).}
+\item{\code{\link[=chk_r6_class]{chk_r6_class()}}}{R6.}
+\item{\code{\link[=chk_s7_class]{chk_s7_class()}}}{S7.}
+\item{\code{\link[=chk_is]{chk_is()}} and \code{\link[=chk_class]{chk_class()}}}{All.}
+}
+}
+
 \examples{
 # chk_class
 chk_class(1, "numeric")
