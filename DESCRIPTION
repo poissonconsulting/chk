@@ -27,7 +27,7 @@ BugReports: https://github.com/poissonconsulting/chk/issues/
 Depends: 
     R (>= 4.1)
 Imports: 
-    lifecycle,
+    lifecycle (>= 1.0.2),
     methods,
     rlang,
     tools

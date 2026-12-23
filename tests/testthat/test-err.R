@@ -15,23 +15,23 @@ test_that("message_chk", {
   expect_match(message_chk("a?"), "^A[?]$")
 
   expect_match(
-    message_chk("there %r %n problem director%y%s", n = 1),
+    message_chk("there %r %n problem director%ies", n = 1),
     "There is 1 problem directory[.]$"
   )
   expect_match(
-    message_chk("there %r %n problem director%y%s", n = 2),
+    message_chk("there %r %n problem director%ies", n = 2),
     "There are 2 problem directories[.]$"
   )
   expect_match(
-    message_chk("there %r %n problem director%y%s", n = 1.5),
+    message_chk("there %r %n problem director%ies", n = 1.5),
     "There are 1.5 problem directories[.]$"
   )
   expect_match(
-    message_chk("there %r %n problem director%y%s", n = 0),
+    message_chk("there %r %n problem director%ies", n = 0),
     "There are 0 problem directories[.]$"
   )
   expect_match(
-    message_chk("there %r %n problem director%y%s", n = 0, tidy = FALSE),
+    message_chk("there %r %n problem director%ies", n = 0, tidy = FALSE),
     "there are 0 problem directories$"
   )
 })
@@ -170,6 +170,8 @@ test_that("message_chk requires n to be a number", {
 })
 
 test_that("message_chk pluralizes with %y", {
+  rlang::local_options(lifecycle_verbosity = "quiet")
+
   expect_identical(
     message_chk("%n director%y", n = 1, tidy = FALSE),
     "1 directory"
@@ -181,6 +183,8 @@ test_that("message_chk pluralizes with %y", {
 })
 
 test_that("message_chk pluralizes with %y followed by %s", {
+  rlang::local_options(lifecycle_verbosity = "quiet")
+
   expect_identical(
     message_chk("there %r %n problem director%y%s", n = 1, tidy = FALSE),
     "there is 1 problem directory"
@@ -196,6 +200,34 @@ test_that("message_chk pluralizes with %y followed by %s", {
   expect_identical(
     message_chk("there %r %n problem director%y%s", n = 2, tidy = FALSE),
     "there are 2 problem directories"
+  )
+})
+
+test_that("message_chk %y is soft-deprecated in favour of %ies", {
+  lifecycle::expect_deprecated(
+    message_chk("%n director%y", n = 1, tidy = FALSE),
+    "%ies"
+  )
+  lifecycle::expect_deprecated(
+    expect_error(
+      abort_chk("there %r %n problem director%y%s", n = 2),
+      "There are 2 problem directories[.]$"
+    ),
+    "%ies"
+  )
+})
+
+test_that("message_chk does not warn about %y when %y is not processed", {
+  rlang::local_options(lifecycle_verbosity = "warning")
+
+  expect_no_warning(
+    message_chk("there %r %n problem director%ies", n = 2, tidy = FALSE)
+  )
+  expect_no_warning(
+    message_chk("%%y and %%ies", n = 2, tidy = FALSE)
+  )
+  expect_no_warning(
+    message_chk("%n director%y%s", tidy = FALSE)
   )
 })
 

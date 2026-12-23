@@ -38,8 +38,8 @@ The following recognized \code{sprintf}-like types can be used in a message:
 \item{\code{s}}{'' if n == 1 otherwise 's'}
 \item{\code{es}}{'' if n == 1 otherwise 'es'}
 \item{\code{r}}{'is' if n == 1 otherwise 'are'}
-\item{\code{y}}{'y' if n == 1 otherwise 'ie'}
 \item{\code{ies}}{'y' if n == 1 otherwise 'ies'}
+\item{\code{y}}{'y' if n == 1 otherwise 'ie'. Soft-deprecated for \code{ies}. \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}}
 \item{\verb{\%}}{A literal '\%'.}
 }
 
@@ -49,9 +49,9 @@ A '\%' that does not start a recognized type is left as is.
 }
 
 \examples{
-message_chk("there \%r \%n", " problem director\%y\%s")
-message_chk("there \%r \%n", " problem director\%y\%s", n = 1)
-message_chk("There \%r \%n", " problem director\%y\%s.", n = 3)
+message_chk("there \%r \%n", " problem director\%ies")
+message_chk("there \%r \%n", " problem director\%ies", n = 1)
+message_chk("There \%r \%n", " problem director\%ies.", n = 3)
 message_chk("there \%r \%n problem class\%es", n = 1)
 message_chk("there \%r \%n problem class\%es", n = 3)
 message_chk("\%n\%\% of value\%s", n = 2)
