@@ -24,8 +24,8 @@ It is designed to be simple, customizable and fast.
 
 ## Demonstration
 
-`chk` provides simple commonly used checks as (`chk_` functions) which
-can be combined together for more complex checking.
+`chk` provides simple commonly used checks (`chk_` functions) which can
+be combined together for more complex checking.
 
 ``` r
 library(chk)
@@ -57,6 +57,26 @@ my_fun(NA)
 #> ! `x` must be a flag (TRUE or FALSE).
 ```
 
+Almost every `chk_` function has a matching `vld_` function that returns
+`TRUE` or `FALSE` instead of throwing an error.
+
+``` r
+vld_flag(TRUE)
+#> [1] TRUE
+vld_flag(NA)
+#> [1] FALSE
+```
+
+The `check_` functions perform more complex checks, such as whether a
+data frame has the expected columns, types, and values.
+
+``` r
+check_data(data, values = list(x = c(1L, 10L)))
+check_data(data, values = list(x = 1L, y = "a"))
+#> Error in `check_data()`:
+#> ! `names(data)` must include 'y'.
+```
+
 Error messages follow the [tidyverse style
 guide](https://style.tidyverse.org/errors.html) while the errors
 themselves are [rlang
@@ -67,6 +87,8 @@ errors](https://rlang.r-lib.org/reference/abort.html) of class
 
 For more information see the [Get
 Started](https://poissonconsulting.github.io/chk/articles/chk.html)
+vignette. The available functions are described by type in the [chk
+families](https://poissonconsulting.github.io/chk/articles/chk-families.html)
 vignette.
 
 ## Installation
