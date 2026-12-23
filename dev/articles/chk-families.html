@@ -219,6 +219,10 @@ length 1.</p>
 length 1 of a particular data type. Each data type has a special syntax
 to create an individual value or “scalar”.</p>
 <table class="table">
+<colgroup>
+<col width="22%">
+<col width="77%">
+</colgroup>
 <thead><tr class="header">
 <th align="left">Function</th>
 <th align="left">Code</th>
@@ -231,6 +235,10 @@ to create an individual value or “scalar”.</p>
 <tr class="even">
 <td align="left"><code>chk_number(x)</code></td>
 <td align="left"><code>is.numeric(x) &amp;&amp; length(x) == 1L &amp;&amp; !anyNA(x)</code></td>
+</tr>
+<tr class="odd">
+<td align="left"><code>chk_complex_number(x)</code></td>
+<td align="left"><code>is.complex(x) &amp;&amp; length(x) == 1L &amp;&amp; !anyNA(x)</code></td>
 </tr>
 </tbody>
 </table>
@@ -449,6 +457,10 @@ section below and the function documentation.</p>
 <tr class="odd">
 <td align="left"><code>chk_character(x)</code></td>
 <td align="left"><code>is.character(x)</code></td>
+</tr>
+<tr class="even">
+<td align="left"><code>chk_raw(x)</code></td>
+<td align="left"><code>is.raw(x)</code></td>
 </tr>
 </tbody>
 </table>
@@ -1271,16 +1283,20 @@ a data.frame.</td>
 <td align="left">Checks dimension of an object.</td>
 </tr>
 <tr class="odd">
+<td align="left"><code>check_length(x, values)</code></td>
+<td align="left">Checks length of an object.</td>
+</tr>
+<tr class="even">
 <td align="left"><code>check_dirs(x, exists)</code></td>
 <td align="left">Checks if all directories exist (or if exists = FALSE
 do not exist as directories or files).</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><code>check_files(x, exists)</code></td>
 <td align="left">Checks if all files exist (or if exists = FALSE do not
 exist as files or directories).</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><code>check_names(x, names, exclusive, order)</code></td>
 <td align="left">Checks the names of an object.</td>
 </tr>

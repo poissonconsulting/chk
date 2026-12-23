@@ -85,10 +85,11 @@ The following functions check if the functions inputs are vectors of
 length 1 of a particular data type. Each data type has a special syntax
 to create an individual value or “scalar”.
 
-| Function        | Code                                              |
-|:----------------|:--------------------------------------------------|
-| `chk_string(x)` | `is.character(x) && length(x) == 1L && !anyNA(x)` |
-| `chk_number(x)` | `is.numeric(x) && length(x) == 1L && !anyNA(x)`   |
+| Function                | Code                                              |
+|:------------------------|:--------------------------------------------------|
+| `chk_string(x)`         | `is.character(x) && length(x) == 1L && !anyNA(x)` |
+| `chk_number(x)`         | `is.numeric(x) && length(x) == 1L && !anyNA(x)`   |
+| `chk_complex_number(x)` | `is.complex(x) && length(x) == 1L && !anyNA(x)`   |
 
 For logical data types, you can check flags using
 [`chk_flag()`](https://poissonconsulting.github.io/chk/dev/reference/chk_flag.md),
@@ -224,6 +225,7 @@ type.
 | `chk_environment(x)` | `is.environment(x)` |
 | `chk_logical(x)`     | `is.logical(x)`     |
 | `chk_character(x)`   | `is.character(x)`   |
+| `chk_raw(x)`         | `is.raw(x)`         |
 
 For numbers there are four functions. R differentiates between doubles
 ([`chk_double()`](https://poissonconsulting.github.io/chk/dev/reference/chk_double.md))
@@ -842,6 +844,7 @@ use.
 | `check_key(x, key = character(0), na_distinct = FALSE)` | Checks if columns have unique rows. |
 | `check_data(x, values, exclusive, order, nrow, key)` | Checks column names, values, number of rows and key for a data.frame. |
 | `check_dim(x, dim, values, dim_name)` | Checks dimension of an object. |
+| `check_length(x, values)` | Checks length of an object. |
 | `check_dirs(x, exists)` | Checks if all directories exist (or if exists = FALSE do not exist as directories or files). |
 | `check_files(x, exists)` | Checks if all files exist (or if exists = FALSE do not exist as files or directories). |
 | `check_names(x, names, exclusive, order)` | Checks the names of an object. |
