@@ -153,8 +153,6 @@ reference:
 - title: chk_ Function Extenders
   desc: Extending chk_ functions
   contents:
-  - backtick_chk
-  - unbacktick_chk
   - deparse_backtick_chk
   - message_chk
   - abort_chk
@@ -163,13 +161,10 @@ reference:
   desc: Generating messages
   contents:
   - err
-  - wrn
-  - msg
 - title: String Manipulators
   desc: Manipulating strings
   contents:
   - p
-  - p0
   - cc
 - title: check_ Functions
   desc: Checks more properties about the objects
