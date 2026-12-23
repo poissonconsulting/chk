@@ -24,7 +24,8 @@ msg(..., n = NULL, tidy = TRUE, .subclass = NULL, class = NULL)
     (and which are pasted together with no separator) or a single
     condition object.}
 
-\item{n}{The value of n for converting \code{sprintf}-like types.}
+\item{n}{The number to use as n when converting the \code{sprintf}-like types
+described in \code{\link[=message_chk]{message_chk()}}, or \code{NULL} to leave them as is.}
 
 \item{tidy}{A flag specifying whether capitalize the first character and add a missing period.}
 

@@ -23,25 +23,42 @@
 #'   \item{`%`}{A literal '%'.}
 #' }
 #'
-#' The types are replaced in a single left to right pass,
-#' so `%%` escapes a literal '%' and a replacement is never rescanned.
-#' A '%' that does not start a recognized type is left as is.
+#' A single `n` applies to every type in the message.
+#'
+#' The types are replaced in a single left to right pass and a replacement
+#' is never rescanned, so
+#'
+#' \itemize{
+#'   \item `%%` gives a literal '%' that cannot start another type:
+#'   `%%s` gives '%s'.
+#'   \item A '%' that does not start a recognized type is left as is.
+#' }
 #'
 #' @param ... Multiple objects that are converted to a string using
 #' `paste0(..., collapse = '')`.
-#' @param n The value of n for converting `sprintf`-like types.
+#' @param n The number to use as n when converting the `sprintf`-like types
+#' described in [message_chk()], or `NULL` to leave them as is.
 #' @param tidy A flag specifying whether capitalize the first character and add a missing period.
 #'
 #' @return A string of the message.
 #' @export
 #'
 #' @examples
+#' # the types are only replaced if n is supplied
 #' message_chk("there %r %n", " problem director%ies")
 #' message_chk("there %r %n", " problem director%ies", n = 1)
 #' message_chk("There %r %n", " problem director%ies.", n = 3)
+#' message_chk("there %r %n problem value%s", n = 1)
+#' message_chk("there %r %n problem value%s", n = 3)
 #' message_chk("there %r %n problem class%es", n = 1)
 #' message_chk("there %r %n problem class%es", n = 3)
+#' # %% gives a literal % which does not start another type
 #' message_chk("%n%% of value%s", n = 2)
+#' message_chk("use %%s to pluralize %n value%s", n = 2)
+#' # a % that does not start a recognized type is left as is
+#' message_chk("%n value%s must be > 50%", n = 2)
+#' # tidy = FALSE leaves the capitalization and punctuation as is
+#' message_chk("there %r %n problem value%s", n = 2, tidy = FALSE)
 message_chk <- function(..., n = NULL, tidy = TRUE) {
   string <- p0(..., collapse = "")
   if (!is.null(n)) {
