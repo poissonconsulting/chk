@@ -56,13 +56,14 @@ The following recognized `sprintf`-like types can be used in a message:
 
   'is' if n == 1 otherwise 'are'
 
-- `y`:
-
-  'y' if n == 1 otherwise 'ie'
-
 - `ies`:
 
   'y' if n == 1 otherwise 'ies'
+
+- `y`:
+
+  'y' if n == 1 otherwise 'ie'. Soft-deprecated for `ies`.
+  **\[deprecated\]**
 
 - `%`:
 
@@ -75,11 +76,11 @@ start a recognized type is left as is.
 ## Examples
 
 ``` r
-message_chk("there %r %n", " problem director%y%s")
-#> [1] "There %r %n problem director%y%s."
-message_chk("there %r %n", " problem director%y%s", n = 1)
+message_chk("there %r %n", " problem director%ies")
+#> [1] "There %r %n problem director%ies."
+message_chk("there %r %n", " problem director%ies", n = 1)
 #> [1] "There is 1 problem directory."
-message_chk("There %r %n", " problem director%y%s.", n = 3)
+message_chk("There %r %n", " problem director%ies.", n = 3)
 #> [1] "There are 3 problem directories."
 message_chk("there %r %n problem class%es", n = 1)
 #> [1] "There is 1 problem class."

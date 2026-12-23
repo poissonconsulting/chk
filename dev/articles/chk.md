@@ -177,10 +177,10 @@ and adds a missing period.
 
 ``` r
 
-abort_chk("There %r %n problem director%y%s.", n = 1)
+abort_chk("There %r %n problem director%ies.", n = 1)
 #> Error:
 #> ! There is 1 problem directory.
-abort_chk("there %r %n ", "problem director%y%s", n = 2)
+abort_chk("there %r %n ", "problem director%ies", n = 2)
 #> Error:
 #> ! There are 2 problem directories.
 ```
