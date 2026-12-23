@@ -11,6 +11,8 @@
 #' R6 class generators (as returned by [R6::R6Class()]) are not themselves
 #' R6 objects.
 #'
+#' @inheritSection chk_s3_class Class systems
+#'
 #' @inheritParams params
 #' @inherit params return
 #'
