@@ -5,15 +5,15 @@
 \alias{vld_function}
 \title{Check Function}
 \usage{
-chk_function(x, formals = NULL, x_name = NULL)
+chk_function(x, formals = deprecated(), x_name = NULL)
 
-vld_function(x, formals = NULL)
+vld_function(x, formals = deprecated())
 }
 \arguments{
 \item{x}{The object to check.}
 
-\item{formals}{A flag specifying whether the function must (\code{TRUE}) or
-must not (\code{FALSE}) have formal arguments, or \code{NULL} to not check them.}
+\item{formals}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} A count of the number of
+formal arguments.}
 
 \item{x_name}{A string of the name of object x or NULL.}
 }
@@ -26,16 +26,7 @@ The \code{vld_} function returns a flag indicating whether the test was met.
 \description{
 Checks if is a function using
 
-\code{is.function(x) && (is.null(formals) || (length(formals(args(x))) > 0) == formals)}
-}
-\details{
-If \code{formals = TRUE} the function must have at least one formal argument
-and if \code{formals = FALSE} it must have none.
-The arguments of primitive functions such as \code{sum()} are counted,
-except for those such as \code{[} for which \code{\link[=args]{args()}} returns \code{NULL}.
-
-\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Passing a count of the number of formal
-arguments to \code{formals} is soft-deprecated.
+\code{is.function(x)}
 }
 \section{Functions}{
 \itemize{
@@ -45,20 +36,15 @@ arguments to \code{formals} is soft-deprecated.
 \examples{
 # chk_function
 chk_function(mean)
-chk_function(mean, formals = TRUE)
-chk_function(sum, formals = TRUE)
-try(chk_function(mean, formals = FALSE))
 try(chk_function(1))
 # vld_function
 vld_function(mean)
 vld_function(function(x) x)
-vld_function(function(x) x, formals = TRUE)
-vld_function(function() 1, formals = TRUE)
 vld_function(1)
 vld_function(list(1))
 }
 \seealso{
-\code{\link[=is.function]{is.function()}} \code{\link[=formals]{formals()}}
+\code{\link[=is.function]{is.function()}}
 
 For more details about the use of this function,
 please read the article

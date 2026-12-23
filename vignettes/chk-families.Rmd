@@ -311,17 +311,14 @@ vld_all(c(TRUE, TRUE, FALSE), chk_lgl) # FALSE
 ### Function Checker
 Check if the function input is another function
 
-`formals` is a flag specifying whether the function must (`TRUE`) or must not (`FALSE`) have formal arguments.
-
 Function | Code
 :- | :------
-`chk_function` | `is.function(x) && (is.null(formals) || (length(formals(args(x))) > 0) == formals)`
+`chk_function` | `is.function(x)`
 
 ```{r}
 vld_function(function(x) x) # TRUE
-vld_function(function(x) x, formals = TRUE) # TRUE
-vld_function(function() 1, formals = TRUE) # FALSE
-vld_function(function() 1, formals = FALSE) # TRUE
+vld_function(mean) # TRUE
+vld_function(1) # FALSE
 ```
 
 ### Name Checkers

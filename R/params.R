@@ -25,8 +25,8 @@
 #' @param class A character vector specifying the possible class values.
 #' @param length A count of the length.
 #' @param upper A count of the max length.
-#' @param formals A flag specifying whether the function must (`TRUE`) or
-#' must not (`FALSE`) have formal arguments, or `NULL` to not check them.
+#' @param formals `r lifecycle::badge("deprecated")` A count of the number of
+#'   formal arguments.
 #' @param incomparables A vector of values that cannot be compared.
 #'   FALSE means that all values can be compared.
 #' @param by A character vector specifying the column names to join x and y on.

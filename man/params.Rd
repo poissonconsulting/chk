@@ -43,8 +43,8 @@ upper permitted values.}
 
 \item{upper}{A count of the max length.}
 
-\item{formals}{A flag specifying whether the function must (\code{TRUE}) or
-must not (\code{FALSE}) have formal arguments, or \code{NULL} to not check them.}
+\item{formals}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} A count of the number of
+formal arguments.}
 
 \item{incomparables}{A vector of values that cannot be compared.
 FALSE means that all values can be compared.}
