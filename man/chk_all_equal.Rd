@@ -12,7 +12,8 @@ vld_all_equal(x, tolerance = sqrt(.Machine$double.eps))
 \arguments{
 \item{x}{The object to check.}
 
-\item{tolerance}{A non-negative numeric scalar.}
+\item{tolerance}{A non-negative numeric scalar.
+For date times it is in seconds and the default is 0.001.}
 
 \item{x_name}{A string of the name of object x or NULL.}
 }

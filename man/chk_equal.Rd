@@ -14,7 +14,8 @@ vld_equal(x, y, tolerance = sqrt(.Machine$double.eps))
 
 \item{y}{An object to check against.}
 
-\item{tolerance}{A non-negative numeric scalar.}
+\item{tolerance}{A non-negative numeric scalar.
+For date times it is in seconds and the default is 0.001.}
 
 \item{x_name}{A string of the name of object x or NULL.}
 }
@@ -27,7 +28,7 @@ The \code{vld_} function returns a flag indicating whether the test was met.
 \description{
 Checks if is equal (identical within tolerance) to y using
 
-\code{vld_true(all.equal(x, y, tolerance))}
+\code{vld_true(all.equal(x, y, tolerance = tolerance))}
 }
 \section{Functions}{
 \itemize{
