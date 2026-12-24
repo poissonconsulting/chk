@@ -30,3 +30,18 @@ test_that("check_key fails", {
     "^Columns 'y' and 'z' in `x` must be a unique key[.]$"
   )
 })
+
+test_that("check_key compares values of several columns exactly", {
+  x <- data.frame(a = c("x", "x"), b = c(NA, "NA"))
+  expect_invisible(check_key(x, c("a", "b")))
+  y <- data.frame(a = c(1, 1), b = c(0.3, 0.1 + 0.2))
+  expect_invisible(check_key(y, c("a", "b")))
+})
+
+test_that("check_key na_distinct does not depend on the order of key", {
+  x <- data.frame(a = c(1, 1), b = c(NA, NA))
+  expect_invisible(check_key(x, c("a", "b"), na_distinct = TRUE))
+  expect_invisible(check_key(x, c("b", "a"), na_distinct = TRUE))
+  expect_invisible(check_key(x[1, ], c("a", "b"), na_distinct = TRUE))
+  expect_chk_error(check_key(x, c("a", "b")), "must be a unique key")
+})
