@@ -222,8 +222,8 @@ These functions accept whole numbers, whether they are explicitly integers or do
 
 Function | Code
 :- | :---
-`chk_whole_numeric` | `is.integer(x) || (is.double(x) && vld_true(all.equal(x[!is.na(x)],  trunc(x[!is.na(x)]))))`
-`chk_whole_number` |  `vld_number(x) && (is.integer(x) || vld_true(all.equal(x, trunc(x))))`
+`chk_whole_numeric` | `is.integer(x) || (is.double(x) && all(abs(x - round(x)) <= sqrt(.Machine$double.eps)))` ignoring missing and infinite values
+`chk_whole_number` |  `vld_number(x) && (is.integer(x) || is.infinite(x) || abs(x - round(x)) <= sqrt(.Machine$double.eps))`
 `chk_count` | `vld_whole_number(x) && x >= 0`
 
 If you want to consider both 3.0 and 3L as integers, it is safer to use the function `chk_whole_numeric`.

@@ -23,7 +23,7 @@ The \code{vld_} function returns a flag indicating whether the test was met.
 \description{
 Checks if whole numeric scalar using
 
-\code{is.numeric(x) && length(x) == 1L && (is.integer(x) || vld_true(all.equal(x, trunc(x))))}
+\code{is.numeric(x) && length(x) == 1L && (is.integer(x) || all(abs(x - round(x)) <= sqrt(.Machine$double.eps)))}
 
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
 }

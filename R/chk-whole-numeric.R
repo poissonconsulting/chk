@@ -3,7 +3,9 @@
 #' @description
 #' Checks if integer vector or double equivalent using
 #'
-#' `is.integer(x) || (is.double(x) && vld_true(all.equal(x, as.integer(x))))`
+#' `is.integer(x) || (is.double(x) && all(abs(x - round(x)) <= sqrt(.Machine$double.eps)))`
+#'
+#' ignoring missing and infinite values.
 #'
 #' @inheritParams params
 #' @inherit params return
@@ -12,8 +14,6 @@
 #'
 #' @seealso [is.integer()]
 #' @seealso [is.double()]
-#' @seealso [vld_true()]
-#' @seealso [all.equal()]
 #' @seealso For more details about the use of this function,
 #' please read the article
 #' `vignette("chk-families")`.
@@ -50,6 +50,5 @@ chk_whole_numeric <- function(x, x_name = NULL) {
 #' @export
 vld_whole_numeric <- function(x) {
   is.integer(x) ||
-    (is.double(x) &&
-      vld_true(all.equal(x[!is.na(x)], trunc(x[!is.na(x)]))))
+    (is.double(x) && all_whole(x))
 }

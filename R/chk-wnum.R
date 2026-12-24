@@ -3,7 +3,7 @@
 #' @description
 #' Checks if whole numeric scalar using
 #'
-#' `is.numeric(x) && length(x) == 1L && (is.integer(x) || vld_true(all.equal(x, trunc(x))))`
+#' `is.numeric(x) && length(x) == 1L && (is.integer(x) || all(abs(x - round(x)) <= sqrt(.Machine$double.eps)))`
 #'
 #' `r lifecycle::badge("deprecated")`
 #'
@@ -56,5 +56,5 @@ vld_wnum <- function(x) {
 
   is.numeric(x) &&
     length(x) == 1L &&
-    (is.integer(x) || vld_true(all.equal(x, trunc(x))))
+    (is.integer(x) || all_whole(x))
 }

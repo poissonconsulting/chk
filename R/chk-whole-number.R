@@ -3,7 +3,7 @@
 #' @description
 #'  Checks if non-missing integer scalar or double equivalent using
 #'
-#' `vld_number(x) && (is.integer(x) || vld_true(all.equal(x, trunc(x))))`
+#' `vld_number(x) && (is.integer(x) || is.infinite(x) || abs(x - round(x)) <= sqrt(.Machine$double.eps))`
 #'
 #' **Pass**: `1`, `2L`, `1e10`, `-Inf`
 #'
@@ -16,7 +16,6 @@
 #' @family whole_number_checkers
 #'
 #' @seealso [is.integer()]
-#' @seealso [vld_true()]
 #' @seealso [vld_number()]
 #'
 #' @seealso For more details about the use of this function,
@@ -50,5 +49,13 @@ chk_whole_number <- function(x, x_name = NULL) {
 #' @export
 vld_whole_number <- function(x) {
   vld_number(x) &&
-    (is.integer(x) || vld_true(all.equal(x, trunc(x))))
+    (is.integer(x) || all_whole(x))
+}
+
+# the absolute difference is used because the relative tolerance of all.equal()
+# lets large numbers have a fractional part
+all_whole <- function(x) {
+  x <- unclass(x)
+  x <- x[is.finite(x)]
+  all(abs(x - round(x)) <= sqrt(.Machine$double.eps))
 }
