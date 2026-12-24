@@ -77,3 +77,16 @@ test_that("check_dim nrow", {
     "`ncol[(]y[)]` must be greater than 0, not 0[.]"
   )
 })
+
+test_that("check_dim and check_length return x", {
+  x <- c(10, 20, 30)
+  expect_identical(check_length(x, 3), x)
+  expect_identical(check_length(x, TRUE), x)
+  expect_identical(check_length(x, c(1, 5)), x)
+  expect_identical(check_length(x, c(3, 3)), x)
+  expect_identical(check_length(x, c(1, 3, 5)), x)
+  expect_identical(check_length(numeric(0), FALSE), numeric(0))
+  data <- data.frame(a = 1:2)
+  expect_identical(check_dim(data, dim = nrow, values = 2), data)
+  expect_invisible(check_dim(data, dim = nrow, values = 2))
+})
