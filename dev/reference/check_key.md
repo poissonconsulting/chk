@@ -31,6 +31,13 @@ check_key(x, key = character(0), na_distinct = FALSE, x_name = NULL)
 
 An informative error if the test fails or an invisible copy of x.
 
+## Details
+
+If the test fails the rows with a duplicated key, including the first
+occurrence of each, are stored in the error as the data frame
+`duplicates`. To see them after an error use
+`rlang::last_error()$duplicates`.
+
 ## See also
 
 Other check:
@@ -49,4 +56,10 @@ x <- data.frame(x = c(1, 2), y = c(1, 1))
 check_key(x)
 try(check_key(x, "y"))
 #> Error in eval(expr, envir) : Column 'y' in `x` must be a unique key.
+
+# the rows with a duplicated key
+rlang::catch_cnd(check_key(x, "y"))$duplicates
+#>   x y
+#> 1 1 1
+#> 2 2 1
 ```
