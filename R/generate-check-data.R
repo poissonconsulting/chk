@@ -98,7 +98,12 @@ generate_values_code <- function(col) {
     if (length(u) == 1L) {
       return(generate_scalar_code(u[1], has_na, col))
     }
-    return(generate_range_code(min(u), max(u), has_na, col))
+    upper <- max(u)
+    if (inherits(col, c("Date", "POSIXct"))) {
+      # literals have whole days or seconds so round the upper limit up
+      upper <- structure(ceiling(unclass(upper)), class = class(upper))
+    }
+    return(generate_range_code(min(u), upper, has_na, col))
   }
   # Other atomic types (character, logical, complex, raw): class and missingness
   # only, as there is no meaningful range to capture.
