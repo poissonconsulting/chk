@@ -155,3 +155,12 @@ test_that("check_values fail", {
     "^`levels[(]ordered[(]1:2[)][)]` must have each of the following elements in the following order: '2', '1'[.]$"
   )
 })
+
+test_that("check_values returns x unchanged", {
+  x <- c(1, NA, 2)
+  expect_identical(check_values(x, c(0, 3, NA)), x)
+  expect_identical(check_values(x, c(1, 2, 3, NA)), x)
+  expect_identical(check_values(c(1, NA), c(1, 1, NA)), c(1, NA))
+  f <- factor(c("a", "b", NA))
+  expect_identical(check_values(f, factor(c("a", "b", NA))), f)
+})
