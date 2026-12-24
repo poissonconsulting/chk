@@ -173,7 +173,7 @@ chk_flag
 #>     }
 #>     abort_chk(x_name, " must be a flag (TRUE or FALSE)", x = x)
 #> }
-#> <bytecode: 0x55db7a53dcb8>
+#> <bytecode: 0x55b537f4fce0>
 #> <environment: namespace:chk>
 ```
 
