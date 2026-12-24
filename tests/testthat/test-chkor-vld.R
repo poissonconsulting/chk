@@ -50,3 +50,26 @@ test_that("chkor_vld x_name is passed to all chk calls", {
     "^`1` must be a flag [(]TRUE or FALSE[)][.]$"
   )
 })
+
+test_that("chkor_vld fails for namespaced vld_ calls", {
+  x <- 1
+  expect_chk_error(
+    chkor_vld(chk::vld_flag(x), chk::vld_null(x)),
+    "[*] `x` must be a flag [(]TRUE or FALSE[)][.]\n[*] `x` must be NULL[.]$"
+  )
+  expect_chk_error(
+    chkor_vld(chk:::vld_flag(x), x_name = "`arg`"),
+    "^`arg` must be a flag [(]TRUE or FALSE[)][.]$"
+  )
+})
+
+test_that("chkor_vld handles calls that deparse to several lines", {
+  x <- 1
+  expect_chk_error(
+    chkor_vld(vld_subset(
+      x,
+      c(100000001, 100000002, 100000003, 100000004, 100000005, 100000006, 7)
+    )),
+    "^`x` must match "
+  )
+})

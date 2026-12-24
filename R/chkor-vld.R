@@ -32,8 +32,8 @@ chkor_quos <- function(quos) {
 }
 
 vld__to_chk_ <- function(quo) {
-  str <- deparse(quo)
-  str <- sub("^vld_", "chk_", str)
+  str <- deparse1(quo, collapse = "\n")
+  str <- sub("^([[:alnum:].]+:::?)?vld_", "\\1chk_", str)
   str2lang(str)
 }
 
