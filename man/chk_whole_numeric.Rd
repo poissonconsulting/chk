@@ -23,7 +23,9 @@ The \code{vld_} function returns a flag indicating whether the test was met.
 \description{
 Checks if integer vector or double equivalent using
 
-\code{is.integer(x) || (is.double(x) && vld_true(all.equal(x, as.integer(x))))}
+\code{is.integer(x) || (is.double(x) && all(abs(x - round(x)) <= sqrt(.Machine$double.eps)))}
+
+ignoring missing and infinite values.
 }
 \section{Functions}{
 \itemize{
@@ -46,10 +48,6 @@ vld_whole_numeric(1.5)
 \code{\link[=is.integer]{is.integer()}}
 
 \code{\link[=is.double]{is.double()}}
-
-\code{\link[=vld_true]{vld_true()}}
-
-\code{\link[=all.equal]{all.equal()}}
 
 For more details about the use of this function,
 please read the article

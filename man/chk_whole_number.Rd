@@ -23,7 +23,7 @@ The \code{vld_} function returns a flag indicating whether the test was met.
 \description{
 Checks if non-missing integer scalar or double equivalent using
 
-\code{vld_number(x) && (is.integer(x) || vld_true(all.equal(x, trunc(x))))}
+\code{vld_number(x) && (is.integer(x) || is.infinite(x) || abs(x - round(x)) <= sqrt(.Machine$double.eps))}
 
 \strong{Pass}: \code{1}, \code{2L}, \code{1e10}, \code{-Inf}
 
@@ -43,8 +43,6 @@ vld_whole_number(2)
 }
 \seealso{
 \code{\link[=is.integer]{is.integer()}}
-
-\code{\link[=vld_true]{vld_true()}}
 
 \code{\link[=vld_number]{vld_number()}}
 
