@@ -1,5 +1,22 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
+# chk 0.11.0.9006
+
+## Features
+
+- Soft-deprecate formals argument of chk_function() and vld_function() (#212, #329).
+
+- Soft-deprecate %y in message_chk() in favour of %ies (@M-Colley, #313, #325).
+
+## Uncategorized
+
+- Document vld\_ and check\_ functions in README and Get Started vignette (#315) (#330).
+
+- Document class-system conventions across the class checkers (#312) (#327).
+
+- Add missing functions to families vignette and list topics in pkgdown index (#315) (#328).
+
+
 # chk 0.11.0.9005
 
 - Same as previous version.
