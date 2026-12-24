@@ -95,3 +95,14 @@ test_that("generate_check_data checks its arguments", {
     "must be a string"
   )
 })
+
+test_that("generate_check_data code passes for fractional dates and times", {
+  for (origin in c("2020-01-01", "1960-01-01")) {
+    data <- data.frame(
+      day = as.Date(origin) + c(0.5, 10.5),
+      time = as.POSIXct(origin, tz = "UTC") + c(0.5, 10.5)
+    )
+    utils::capture.output(code <- generate_check_data(data))
+    expect_identical(eval(parse(text = code)), data)
+  }
+})
