@@ -87,7 +87,9 @@ functions.
 - by:
 
   A character vector specifying the column names to join x and y on. If
-  named the names are the corresponding columns in x.
+  a column has different names in x and y then name the element, for
+  example `c("a", x_col = "y_col")`. If named the names are the
+  corresponding columns in x.
 
 - exclusive:
 
