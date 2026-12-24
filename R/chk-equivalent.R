@@ -3,7 +3,7 @@
 #' @description
 #' Checks if is equivalent (equal ignoring attributes) to y using
 #'
-#' `vld_true(all.equal(x, y, tolerance, check.attributes = FALSE))`
+#' `vld_true(all.equal(x, y, tolerance = tolerance, check.attributes = FALSE))`
 #'
 #' @inheritParams params
 #' @inherit params return
@@ -46,5 +46,5 @@ chk_equivalent <- function(
 #' vld_equivalent(c(x = 1), c(y = 1L))
 #' @export
 vld_equivalent <- function(x, y, tolerance = sqrt(.Machine$double.eps)) {
-  vld_true(all.equal(x, y, tolerance, check.attributes = FALSE))
+  vld_true(all_equal(x, y, tolerance, check.attributes = FALSE))
 }

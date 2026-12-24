@@ -3,7 +3,7 @@
 #' @description
 #' Checks if is equal (identical within tolerance) to y using
 #'
-#' `vld_true(all.equal(x, y, tolerance))`
+#' `vld_true(all.equal(x, y, tolerance = tolerance))`
 #'
 #' @inheritParams params
 #' @inherit params return
@@ -47,5 +47,13 @@ chk_equal <- function(
 #' vld_equal(1, 1.00000001)
 #' @export
 vld_equal <- function(x, y, tolerance = sqrt(.Machine$double.eps)) {
-  vld_true(all.equal(x, y, tolerance))
+  vld_true(all_equal(x, y, tolerance))
+}
+
+all_equal <- function(x, y, tolerance, ...) {
+  # some methods have a different default, such as 0.001 seconds for date times
+  if (identical(tolerance, sqrt(.Machine$double.eps))) {
+    return(all.equal(x, y, ...))
+  }
+  all.equal(x, y, tolerance = tolerance, ...)
 }

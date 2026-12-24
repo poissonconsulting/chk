@@ -19,7 +19,8 @@
 
 \item{chk_fun}{A chk_ function.}
 
-\item{tolerance}{A non-negative numeric scalar.}
+\item{tolerance}{A non-negative numeric scalar.
+For date times it is in seconds and the default is 0.001.}
 
 \item{ext}{A character vector of the permitted file extensions
 (without the .).}

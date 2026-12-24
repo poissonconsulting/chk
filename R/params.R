@@ -13,6 +13,7 @@
 #' @param chk A flag specifying whether to check the other parameters.
 #' @param chk_fun A chk_ function.
 #' @param tolerance A non-negative numeric scalar.
+#' For date times it is in seconds and the default is 0.001.
 #' @param ext A character vector of the permitted file extensions
 #'   (without the .).
 #' @param exists A flag specifying whether the files/directories must (or must not) exist.

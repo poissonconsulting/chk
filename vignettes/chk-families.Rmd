@@ -368,8 +368,8 @@ The functions `chk_identical()`, `chk_equal()`, and `chk_equivalent()` are used 
 Function | Code
 :-- | :-
 `chk_identical(x, y)` | `identical(x, y)`
-`chk_equal(x, y, tolerance = sqrt(.Machine$double.eps))` | `vld_true(all.equal(x, y, tolerance))`
-`chk_equivalent(x, y, tolerance = sqrt(.Machine$double.eps))` | `vld_true(all.equal(x, y, tolerance, check.attributes = FALSE))`
+`chk_equal(x, y, tolerance = sqrt(.Machine$double.eps))` | `vld_true(all.equal(x, y, tolerance = tolerance))`
+`chk_equivalent(x, y, tolerance = sqrt(.Machine$double.eps))` | `vld_true(all.equal(x, y, tolerance = tolerance, check.attributes = FALSE))`
 
 In the case you want to compare the elements of a vector, you can use the `check_all_*` functions.
 
