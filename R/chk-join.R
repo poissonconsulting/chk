@@ -52,13 +52,30 @@ vld_join <- function(x, y, by) {
   if (is.null(by)) {
     return(FALSE)
   }
-  identical(
-    nrow(x),
-    nrow(merge(
-      as.data.frame(x),
-      unique(as.data.frame(y)[by]),
-      by.x = if (is.null(names(by))) by else names(by),
-      by.y = by
-    ))
+  by_x <- by
+  if (!is.null(names(by))) {
+    named <- names(by) != ""
+    by_x[named] <- names(by)[named]
+  }
+  x <- join_columns(x, by_x)
+  y <- join_columns(y, by)
+  if (!length(x)) {
+    return(!nrow(x) || nrow(y) > 0L)
+  }
+  # match each column separately then compare the positions
+  # because pasting the values does not distinguish NA from "NA"
+  x_match <- Map(match, x, y)
+  y_match <- Map(match, y, y)
+  all(
+    !Reduce(`|`, lapply(x_match, is.na)) &
+      do.call("paste", unname(x_match)) %in% do.call("paste", unname(y_match))
   )
+}
+
+join_columns <- function(x, by) {
+  x <- as.data.frame(x)[unname(by)]
+  # because match() compares integer64 as doubles
+  int64 <- vapply(x, inherits, TRUE, what = "integer64")
+  x[int64] <- lapply(x[int64], as.character)
+  x
 }

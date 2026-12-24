@@ -30,6 +30,8 @@
 #' @param incomparables A vector of values that cannot be compared.
 #'   FALSE means that all values can be compared.
 #' @param by A character vector specifying the column names to join x and y on.
+#' If a column has different names in x and y then name the element,
+#' for example `c("a", x_col = "y_col")`.
 #' If named the names are the corresponding columns in x.
 #' @param exclusive A flag specifying whether x must only include columns named in values.
 #' @param order A flag specifying whether the order of columns in x must match names in values.

@@ -15,6 +15,8 @@ vld_join(x, y, by)
 \item{y}{A data.frame with columns in by.}
 
 \item{by}{A character vector specifying the column names to join x and y on.
+If a column has different names in x and y then name the element,
+for example \code{c("a", x_col = "y_col")}.
 If named the names are the corresponding columns in x.}
 
 \item{x_name}{A string of the name of object x or NULL.}
