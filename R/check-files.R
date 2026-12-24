@@ -32,25 +32,24 @@ check_files <- function(x, exists = TRUE, x_name = NULL) {
       x = x
     )
   }
-  x <- x[vapply(x, vld_file, TRUE) != exists]
-  if (!length(x)) {
+  fails <- x[vapply(x, vld_file, TRUE) != exists]
+  if (!length(fails)) {
     return(invisible(x))
   }
-  x <- x[1]
   if (exists) {
     abort_chk(
       x_name,
       " must specify existing files ('",
-      x,
+      fails[1],
       "' can't be found)",
-      x = x
+      x = fails[1]
     )
   }
   abort_chk(
     x_name,
     " must not specify existing files ('",
-    x,
+    fails[1],
     "' exists)",
-    x = x
+    x = fails[1]
   )
 }
