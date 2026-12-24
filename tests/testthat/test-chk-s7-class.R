@@ -91,3 +91,15 @@ test_that("chk_s7_class respects x_name", {
     "^`foo` must inherit from S7 class 'numeric', not S3 class 'numeric'\\.$"
   )
 })
+
+test_that("class checkers name an S7 class object in the error", {
+  skip_if_not_installed("S7")
+  skip_if(getRversion() < "4.3.0")
+  Dog <- S7::new_class("Dog", package = NULL)
+  Cat <- S7::new_class("Cat", package = "pets")
+  x <- Dog()
+  expect_identical(chk_s7_class(x, Dog), x)
+  expect_chk_error(chk_s7_class(x, Cat), "inherit from S7 class 'pets::Cat'")
+  expect_chk_error(chk_class(x, Cat), "inherit from class 'pets::Cat'")
+  expect_chk_error(chk_is(x, Cat), "inherit from class 'pets::Cat'")
+})

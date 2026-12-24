@@ -209,3 +209,23 @@ test_that("chk_lte with vector value of dates", {
     "not at position 1[.]$"
   )
 })
+
+test_that("comparison errors include percent signs in x_name", {
+  x <- c(1, 4)
+  expect_chk_error(
+    chk_gt(x %% 2, c(2, 2)),
+    "^`x%%2` must have .* positions 1 and 2"
+  )
+  expect_chk_error(
+    chk_gte(x %% 2, c(2, 2)),
+    "^`x%%2` must have .* positions 1 and 2"
+  )
+  expect_chk_error(
+    chk_lt(x, c(0, 0), x_name = "`%n`"),
+    "^`%n` must have .* 1 and 2"
+  )
+  expect_chk_error(
+    chk_lte(x, c(0, 0), x_name = "`%n`"),
+    "^`%n` must have .* 1 and 2"
+  )
+})

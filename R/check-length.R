@@ -16,7 +16,7 @@
 #' @export
 check_length <- function(x, values = numeric(0), x_name = NULL) {
   if (is.null(x_name)) {
-    x_name <- deparse((substitute(x)))
+    x_name <- deparse1(substitute(x))
   }
   check_dim(x, values = values, x_name = x_name, dim_name = "length")
 }

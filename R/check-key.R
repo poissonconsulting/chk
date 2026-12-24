@@ -29,7 +29,11 @@ check_key <- function(
   na_distinct = FALSE,
   x_name = NULL
 ) {
-  chk_data(x)
+  if (is.null(x_name)) {
+    x_name <- deparse_backtick_chk((substitute(x)))
+  }
+  chk_string(x_name)
+  chk_data(x, x_name = x_name)
   chk_s3_class(key, "character")
   if (!length(key)) {
     return(invisible(x))
@@ -38,11 +42,6 @@ check_key <- function(
   chk_unique(key)
   chk_not_any_na(key)
   chk_flag(na_distinct)
-
-  if (is.null(x_name)) {
-    x_name <- deparse_backtick_chk((substitute(x)))
-  }
-  chk_string(x_name)
 
   check_names(x, key, x_name = x_name)
 
@@ -56,9 +55,9 @@ check_key <- function(
   if (.anyDuplicated(x2[key], incomparables = incomparables)) {
     abort_chk(
       "Column%s ",
-      cc(key, conj = " and "),
+      escape_types(cc(key, conj = " and ")),
       " in ",
-      x_name,
+      escape_types(x_name),
       " must be a unique key.",
       n = length(key),
       duplicates = as.data.frame(x)[
