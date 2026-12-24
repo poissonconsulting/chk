@@ -43,3 +43,13 @@ test_that("check_files errors", {
     "^`tmp` must not specify existing files [(]'.*' exists[)][.]$"
   )
 })
+
+test_that("check_files returns x", {
+  dir <- withr::local_tempdir()
+  file <- file.path(dir, "file")
+  writeLines("text", file)
+  x <- c(file, file)
+  expect_identical(check_files(x), x)
+  x <- file.path(dir, c("missing1", "missing2"))
+  expect_identical(check_files(x, exists = FALSE), x)
+})
