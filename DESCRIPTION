@@ -32,6 +32,7 @@ Imports:
     rlang,
     tools
 Suggests: 
+    bit64,
     covr,
     knitr,
     R6,

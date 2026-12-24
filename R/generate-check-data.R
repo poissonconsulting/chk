@@ -15,6 +15,9 @@
 #'   \item the levels of factors.
 #' }
 #'
+#' Columns that are not atomic vectors, such as list columns, are omitted with
+#' a message because they cannot be checked by [check_data()].
+#'
 #' The result is a starting point that is expected to be edited, for example to
 #' widen a range or relax a set of factor levels. The code is printed to the
 #' console (so it can be copied) and returned invisibly as a string.
@@ -42,6 +45,24 @@ generate_check_data <- function(x, data_name = NULL) {
   }
   chk_data(x, x_name = x_name)
   chk_string(data_name)
+
+  checkable <- vapply(x, function(col) vld_atomic(col) && vld_vector(col), TRUE)
+  if (!all(checkable)) {
+    omitted <- names(x)[!checkable]
+    one <- length(omitted) == 1L
+    msg(
+      if (one) "Column " else "Columns ",
+      cc(omitted, conj = " and "),
+      " in ",
+      x_name,
+      if (one) {
+        " is not an atomic vector so is omitted"
+      } else {
+        " are not atomic vectors so are omitted"
+      }
+    )
+    x <- as.data.frame(x)[checkable]
+  }
 
   if (!length(x)) {
     code <- p0("check_data(", data_name, ")")
@@ -80,7 +101,7 @@ generate_name_code <- function(name) {
   if (vld_valid_name(name)) {
     return(name)
   }
-  backtick_chk(name)
+  deparse(as.name(name), backtick = TRUE)
 }
 
 generate_values_code <- function(col) {
@@ -89,6 +110,9 @@ generate_values_code <- function(col) {
 
   if (is.factor(col)) {
     return(generate_factor_code(col, has_na))
+  }
+  if (class(col)[1] == "difftime") {
+    return(generate_difftime_code(v, has_na, col))
   }
   if (is.numeric(col) || inherits(col, "Date") || inherits(col, "POSIXct")) {
     u <- sort(unique(v))
@@ -144,7 +168,19 @@ generate_factor_code <- function(col, has_na) {
   p0("factor(", values_code, ", levels = ", levs_code, ordered, ")")
 }
 
+generate_difftime_code <- function(v, has_na, col) {
+  values <- c(if (length(v)) deparse(as.numeric(v)[1]), if (has_na) "NA_real_")
+  values <- if (length(values)) p0(values, collapse = ", ") else "numeric(0)"
+  if (length(v) && has_na) {
+    values <- p0("c(", values, ")")
+  }
+  p0("as.difftime(", values, ", units = ", deparse(units(col)), ")")
+}
+
 generate_empty_code <- function(col) {
+  if (inherits(col, "integer64")) {
+    return("bit64::as.integer64(character(0))")
+  }
   if (inherits(col, "Date")) {
     return("as.Date(character(0))")
   }
@@ -180,6 +216,9 @@ generate_range_code <- function(lower, upper, has_na, col) {
 }
 
 generate_literal <- function(val, col) {
+  if (inherits(col, "integer64")) {
+    return(p0("bit64::as.integer64(", deparse(as.character(val)), ")"))
+  }
   if (inherits(col, "Date")) {
     return(p0("as.Date(", deparse(format(val)), ")"))
   }

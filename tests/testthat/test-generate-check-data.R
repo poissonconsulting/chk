@@ -106,3 +106,51 @@ test_that("generate_check_data code passes for fractional dates and times", {
     expect_identical(eval(parse(text = code)), data)
   }
 })
+
+expect_code_passes <- function(data) {
+  utils::capture.output(code <- generate_check_data(data))
+  expect_identical(eval(parse(text = code)), data)
+}
+
+test_that("generate_check_data code passes for difftime", {
+  data <- data.frame(x = as.difftime(c(1, 2), units = "mins"))
+  expect_code_passes(data)
+  data$x[2] <- NA
+  expect_code_passes(data)
+  data$x[1] <- NA
+  expect_code_passes(data)
+  expect_code_passes(data[0, , drop = FALSE])
+})
+
+test_that("generate_check_data code passes for integer64", {
+  skip_if_not_installed("bit64")
+  data <- data.frame(x = bit64::as.integer64(c("1", "9007199254740993", NA)))
+  expect_code_passes(data)
+  expect_code_passes(data[1, , drop = FALSE])
+  expect_code_passes(data[3, , drop = FALSE])
+  expect_code_passes(data[0, , drop = FALSE])
+})
+
+test_that("generate_check_data code passes for unusual column names", {
+  for (name in c("a`b", "a\\b", "a b", "if", "a\"b")) {
+    data <- data.frame(x = 1:2)
+    names(data) <- name
+    expect_code_passes(data)
+  }
+})
+
+test_that("generate_check_data omits columns check_data cannot check", {
+  data <- data.frame(x = 1:2)
+  data$list <- list(1, 2)
+  data$lt <- as.POSIXlt(c("2020-01-01", "2020-01-02"), tz = "UTC")
+  data$matrix <- matrix(1:4, 2)
+  expect_message(
+    expect_code_passes(data),
+    "^Columns 'list', 'lt' and 'matrix' in `data` are not atomic vectors so are omitted[.]"
+  )
+  data <- data["list"]
+  expect_message(
+    expect_code_passes(data),
+    "^Column 'list' in `data` is not an atomic vector so is omitted[.]"
+  )
+})

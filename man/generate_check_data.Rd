@@ -30,6 +30,9 @@ columns, and
 \item the levels of factors.
 }
 
+Columns that are not atomic vectors, such as list columns, are omitted with
+a message because they cannot be checked by \code{\link[=check_data]{check_data()}}.
+
 The result is a starting point that is expected to be edited, for example to
 widen a range or relax a set of factor levels. The code is printed to the
 console (so it can be copied) and returned invisibly as a string.
