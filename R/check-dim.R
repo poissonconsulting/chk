@@ -47,19 +47,23 @@ check_dim <- function(
   }
 
   if (vld_true(values)) {
-    return(chk_gt(dim(x), x_name = x_name))
+    chk_gt(dim(x), x_name = x_name)
+    return(invisible(x))
   }
   if (vld_false(values)) {
     values <- 0L
   }
   if (identical(length(values), 2L)) {
     if (!identical(values[1], values[2])) {
-      return(chk_range(dim(x), sort(values), x_name = x_name))
+      chk_range(dim(x), sort(values), x_name = x_name)
+      return(invisible(x))
     }
     values <- unique(values)
   }
   if (identical(length(values), 1L)) {
-    return(chk_equal(dim(x), values, x_name = x_name))
+    chk_equal(dim(x), values, x_name = x_name)
+  } else {
+    chk_subset(dim(x), sort(unique(values)), x_name = x_name)
   }
-  chk_subset(dim(x), sort(unique(values)), x_name = x_name)
+  invisible(x)
 }
