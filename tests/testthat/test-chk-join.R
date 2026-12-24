@@ -87,3 +87,31 @@ test_that("chk_join", {
     "^All rows in `data.frame[(]z [=] 1[)]` must match at least one in the y object of class <d"
   )
 })
+
+test_that("vld_join with several columns distinguishes NA from 'NA'", {
+  x <- data.frame(a = c("u", "u"), b = c(NA, "v"))
+  y <- data.frame(a = c("u", "u"), b = c("NA", "v"))
+  expect_false(vld_join(x, y, by = c("a", "b")))
+  expect_false(vld_join(y, x, by = c("a", "b")))
+  expect_true(vld_join(x, x, by = c("a", "b")))
+})
+
+test_that("vld_join with partially named by", {
+  x <- data.frame(a = 1:2, b = 3:4)
+  y <- data.frame(a = 1:2, c = 3:4)
+  expect_true(vld_join(x, y, by = c("a", b = "c")))
+  expect_false(vld_join(x, y[2:1, "c", drop = FALSE], by = c(a = "c")))
+  y$c <- 4:3
+  expect_false(vld_join(x, y, by = c("a", b = "c")))
+})
+
+test_that("vld_join with different column types", {
+  x <- data.frame(a = 1:2, b = factor(c("u", "v")))
+  y <- data.frame(b = c("v", "u"), a = c(2, 1))
+  expect_true(vld_join(x, y, by = "b"))
+  expect_true(vld_join(x, y, by = c("a", "b")))
+})
+
+test_that("vld_join errors if by is not in x", {
+  expect_error(vld_join(data.frame(b = 1), data.frame(a = 1), by = "a"))
+})

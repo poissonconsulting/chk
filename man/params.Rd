@@ -50,6 +50,8 @@ formal arguments.}
 FALSE means that all values can be compared.}
 
 \item{by}{A character vector specifying the column names to join x and y on.
+If a column has different names in x and y then name the element,
+for example \code{c("a", x_col = "y_col")}.
 If named the names are the corresponding columns in x.}
 
 \item{exclusive}{A flag specifying whether x must only include columns named in values.}
