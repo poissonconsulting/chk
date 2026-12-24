@@ -67,20 +67,22 @@ check_values <- function(x, values, x_name = NULL) {
   if (vld_all_na(values)) {
     chk_all_na(x, x_name = x_name)
   }
-  x <- x[!is.na(x)]
+  y <- x[!is.na(x)]
   values <- values[!is.na(values)]
-  if (!length(x) || length(values) < 2) {
+  if (!length(y) || length(values) < 2) {
     return(invisible(x))
   }
   if (identical(length(values), 2L)) {
     values <- sort(unique(values))
     if (identical(length(values), 1L)) {
-      return(chk_all(x, chk_equal, values, x_name = x_name))
+      chk_all(y, chk_equal, values, x_name = x_name)
+    } else if (
+      !is.factor(values) || (nlevels(values) >= 3 && is.ordered(values))
+    ) {
+      chk_range(y, values, x_name = x_name)
     }
-    if (is.factor(values) && (nlevels(values) < 3 || !is.ordered(values))) {
-      return(invisible())
-    }
-    return(chk_range(x, values, x_name = x_name))
+  } else {
+    chk_subset(y, sort(unique(values)), x_name = x_name)
   }
-  chk_subset(x, sort(unique(values)), x_name = x_name)
+  invisible(x)
 }
