@@ -17,6 +17,17 @@
   anyDuplicated(x)
 }
 
+# TRUE for each row of a data frame that matches another,
+# where rows with an incomparable value do not match any other
+.allDuplicated <- function(x, incomparables = FALSE) {
+  duplicated <- duplicated(x) | duplicated(x, fromLast = TRUE)
+  if (vld_false(incomparables)) {
+    return(duplicated)
+  }
+  incomparable <- lapply(x, function(col) col %in% incomparables)
+  duplicated & !Reduce(`|`, incomparable)
+}
+
 # the class system an object belongs to, for reporting in error messages
 # R5 reference classes count as S4; base objects count as S3
 object_type <- function(x) {

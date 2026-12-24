@@ -3,6 +3,11 @@
 #' @description
 #' Checks if columns have unique rows.
 #'
+#' @details
+#' If the test fails the rows with a duplicated key, including the first
+#' occurrence of each, are stored in the error as the data frame `duplicates`.
+#' To see them after an error use `rlang::last_error()$duplicates`.
+#'
 #' @inheritParams params
 #' @param key A character vector of the columns that represent a unique key.
 #' @param na_distinct A flag specifying whether missing values should be considered distinct.
@@ -14,6 +19,9 @@
 #' x <- data.frame(x = c(1, 2), y = c(1, 1))
 #' check_key(x)
 #' try(check_key(x, "y"))
+#'
+#' # the rows with a duplicated key
+#' rlang::catch_cnd(check_key(x, "y"))$duplicates
 #' @export
 check_key <- function(
   x,
@@ -52,7 +60,12 @@ check_key <- function(
       " in ",
       x_name,
       " must be a unique key.",
-      n = length(key)
+      n = length(key),
+      duplicates = as.data.frame(x)[
+        .allDuplicated(x2[key], incomparables = incomparables),
+        ,
+        drop = FALSE
+      ]
     )
   }
   invisible(x)
