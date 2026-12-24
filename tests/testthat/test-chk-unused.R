@@ -19,3 +19,11 @@ test_that("chk_used", {
   expect_invisible(chk_used(1))
   expect_chk_error(chk_used(), "^`...` must be used[.]$")
 })
+
+test_that("chk_unused and chk_used do not evaluate ...", {
+  fun <- function(...) chk_unused(...)
+  expect_chk_error(fun(not_an_object), "^`...` must be unused[.]$")
+  expect_false(vld_unused(stop("evaluated")))
+  expect_true(vld_used(stop("evaluated")))
+  expect_null(chk_used(stop("evaluated")))
+})

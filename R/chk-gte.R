@@ -46,7 +46,7 @@ chk_gte <- function(x, value = 0, x_name = NULL) {
   if (length(value) > 1L) {
     fails <- which(compare_fails(x, value, `>=`))
     abort_chk(
-      x_name,
+      escape_types(x_name),
       " must have values greater than or equal to the corresponding values of `value`",
       ", not at position%s ",
       cc(fails, " and "),

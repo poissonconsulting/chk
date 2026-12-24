@@ -69,3 +69,19 @@ test_that("check_key error duplicates respects na_distinct", {
   err <- rlang::catch_cnd(check_key(x, c("a", "b"), na_distinct = TRUE))
   expect_identical(err$duplicates, x[3:4, ])
 })
+
+test_that("check_key error includes percent signs in names", {
+  x <- data.frame(1:2, c(1, 1))
+  names(x) <- c("id", "cover%s")
+  expect_chk_error(check_key(x, "cover%s"), "^Column 'cover%s' in `x` must be")
+  expect_chk_error(check_key(x, "cover%s", x_name = "`%n`"), "in `%n` must be")
+})
+
+test_that("check_key names x in the error if it is not a data frame", {
+  foo <- 1
+  expect_chk_error(check_key(foo, "a"), "^`foo` must be a data.frame[.]$")
+  expect_chk_error(
+    check_key(foo, "a", x_name = "`bar`"),
+    "^`bar` must be a data.frame[.]$"
+  )
+})

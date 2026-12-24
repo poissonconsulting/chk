@@ -3,7 +3,7 @@
 #' @description
 #' Checks if ... is unused
 #'
-#' `length(list(...)) == 0L`
+#' `...length() == 0L`
 #'
 #' @inheritParams params
 #' @inherit params return
@@ -11,7 +11,7 @@
 #'
 #' @family ellipsis_checkers
 #'
-#' @seealso [length()]
+#' @seealso [...length()]
 #'
 #' @seealso For more details about the use of this function,
 #' please read the article
@@ -27,7 +27,7 @@
 #' try(fun(1, 2))
 #' @export
 chk_unused <- function(...) {
-  if (!length(list(...))) {
+  if (vld_unused(...)) {
     return(invisible())
   }
   abort_chk("`...` must be unused")
@@ -43,4 +43,4 @@ chk_unused <- function(...) {
 #' fun(1)
 #' try(fun(1, 2))
 #' @export
-vld_unused <- function(...) length(list(...)) == 0L
+vld_unused <- function(...) ...length() == 0L

@@ -51,3 +51,14 @@ backtick_chk <- function(x) p0("`", unbacktick_chk(x), "`")
 #' @describeIn deparse_backtick_chk Unbacktick
 #' @export
 unbacktick_chk <- function(x) gsub("`", "", x)
+
+# escapes % in text included in a message with sprintf-like types
+escape_types <- function(x) gsub("%", "%%", x, fixed = TRUE)
+
+# class can be a character vector or an S7 class object
+class_names <- function(class) {
+  if (!inherits(class, "S7_class")) {
+    return(class)
+  }
+  p(c(attr(class, "package"), attr(class, "name")), collapse = "::")
+}

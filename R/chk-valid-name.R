@@ -28,7 +28,7 @@ chk_valid_name <- function(x, x_name = NULL) {
   if (is.null(x_name)) {
     x_name <- deparse_backtick_chk(substitute(x))
   }
-  abort_chk(x_name, " must be valid name%s", n = length(x))
+  abort_chk(escape_types(x_name), " must be valid name%s", n = length(x))
 }
 
 #' @describeIn chk_valid_name Validate Valid Name

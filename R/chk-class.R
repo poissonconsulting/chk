@@ -29,6 +29,7 @@ chk_class <- function(x, class, x_name = NULL) {
   if (is.null(x_name)) {
     x_name <- deparse_backtick_chk(substitute(x))
   }
+  class <- class_names(class)
   .class <- cc(class, conj = " or ", chk = FALSE)
   abort_chk(
     x_name,

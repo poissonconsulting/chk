@@ -3,7 +3,7 @@
 #' @description
 #' Checks if is ... used using
 #'
-#' `length(list(...)) != 0L`
+#' `...length() != 0L`
 #'
 #' @inheritParams params
 #' @inherit params return
@@ -11,7 +11,7 @@
 #'
 #' @family ellipsis_checkers
 #'
-#' @seealso [length()]
+#' @seealso [...length()]
 #' @seealso For more details about the use of this function,
 #' please read the article
 #' `vignette("chk-families")`.
@@ -42,4 +42,4 @@ chk_used <- function(...) {
 #' fun(1)
 #' fun(1, 2)
 #' @export
-vld_used <- function(...) length(list(...)) != 0L
+vld_used <- function(...) ...length() != 0L

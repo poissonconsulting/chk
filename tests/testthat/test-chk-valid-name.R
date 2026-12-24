@@ -19,3 +19,10 @@ test_that("chk_valid_name", {
     "^1 must be valid name\\.$"
   )
 })
+
+test_that("chk_valid_name error includes percent signs in x_name", {
+  expect_chk_error(
+    chk_valid_name("1", x_name = "`%s`"),
+    "^`%s` must be valid name"
+  )
+})

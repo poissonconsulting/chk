@@ -46,3 +46,38 @@ test_that("check_length length", {
     "^At least one of the following conditions must be met:\n[*] `values` must be a flag [(]TRUE or FALSE[)].\n[*] `values` must be a whole numeric vector \\(integer vector or double equivalent\\)\\.$"
   )
 })
+
+test_that("check_length and check_dim work with long expressions", {
+  a_long_name_for_a_vector <- 1:3
+  expect_length(
+    check_length(
+      c(
+        a_long_name_for_a_vector,
+        a_long_name_for_a_vector,
+        a_long_name_for_a_vector
+      ),
+      9
+    ),
+    9
+  )
+  expect_length(
+    check_dim(
+      c(
+        a_long_name_for_a_vector,
+        a_long_name_for_a_vector,
+        a_long_name_for_a_vector
+      )
+    ),
+    9
+  )
+  expect_identical(
+    check_dim(
+      1:3,
+      function(x) {
+        length(x)
+      },
+      values = 3
+    ),
+    1:3
+  )
+})

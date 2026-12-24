@@ -32,11 +32,11 @@ check_dim <- function(
   chk_gte(dim(x))
 
   if (is.null(x_name)) {
-    x_name <- deparse((substitute(x)))
+    x_name <- deparse1(substitute(x))
   }
   chk_string(x_name)
   if (is.null(dim_name)) {
-    dim_name <- deparse((substitute(dim)))
+    dim_name <- deparse1(substitute(dim))
   }
   chk_string(dim_name)
 

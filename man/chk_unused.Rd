@@ -18,7 +18,7 @@ The \code{chk_} function throws an informative error if the test fails.
 \description{
 Checks if ... is unused
 
-\code{length(list(...)) == 0L}
+\code{...length() == 0L}
 }
 \section{Functions}{
 \itemize{
@@ -41,7 +41,7 @@ fun(1)
 try(fun(1, 2))
 }
 \seealso{
-\code{\link[=length]{length()}}
+\code{\link[=...length]{...length()}}
 
 For more details about the use of this function,
 please read the article

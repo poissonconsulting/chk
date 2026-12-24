@@ -52,8 +52,8 @@ if any arguments have been provided through `...` (called `dot-dot-dot` or  elli
 
 Function | Code
 :- | :---
-`chk_used(...)` | `length(list(...)) != 0L`
-`chk_unused(...)` | `length(list(...)) == 0L`
+`chk_used(...)` | `...length() != 0L`
+`chk_unused(...)` | `...length() == 0L`
 
 ### External Data Source Checkers
 Check if the function input is a valid external data source.
