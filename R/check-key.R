@@ -42,7 +42,10 @@ check_key <- function(
   x2 <- as.data.frame(x)
 
   incomparables <- if (na_distinct) NA else FALSE
-  if (any(new_duplicated(x2[key], incomparables = incomparables))) {
+  # because anyDuplicated() on a data frame compares integer64 as doubles
+  int64 <- vapply(x2, inherits, TRUE, what = "integer64")
+  x2[int64] <- lapply(x2[int64], as.character)
+  if (.anyDuplicated(x2[key], incomparables = incomparables)) {
     abort_chk(
       "Column%s ",
       cc(key, conj = " and "),
