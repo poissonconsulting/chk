@@ -1,5 +1,33 @@
 # Changelog
 
+## chk 0.11.0.9006
+
+### Features
+
+- Soft-deprecate formals argument of chk_function() and vld_function()
+  ([\#212](https://github.com/poissonconsulting/chk/issues/212),
+  [\#329](https://github.com/poissonconsulting/chk/issues/329)).
+
+- Soft-deprecate %y in message_chk() in favour of %ies
+  ([@M-Colley](https://github.com/M-Colley),
+  [\#313](https://github.com/poissonconsulting/chk/issues/313),
+  [\#325](https://github.com/poissonconsulting/chk/issues/325)).
+
+### Uncategorized
+
+- Document vld\_ and check\_ functions in README and Get Started
+  vignette
+  ([\#315](https://github.com/poissonconsulting/chk/issues/315))
+  ([\#330](https://github.com/poissonconsulting/chk/issues/330)).
+
+- Document class-system conventions across the class checkers
+  ([\#312](https://github.com/poissonconsulting/chk/issues/312))
+  ([\#327](https://github.com/poissonconsulting/chk/issues/327)).
+
+- Add missing functions to families vignette and list topics in pkgdown
+  index ([\#315](https://github.com/poissonconsulting/chk/issues/315))
+  ([\#328](https://github.com/poissonconsulting/chk/issues/328)).
+
 ## chk 0.11.0.9005
 
 - Same as previous version.
