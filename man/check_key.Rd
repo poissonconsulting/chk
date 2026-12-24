@@ -21,10 +21,18 @@ An informative error if the test fails or an invisible copy of x.
 \description{
 Checks if columns have unique rows.
 }
+\details{
+If the test fails the rows with a duplicated key, including the first
+occurrence of each, are stored in the error as the data frame \code{duplicates}.
+To see them after an error use \code{rlang::last_error()$duplicates}.
+}
 \examples{
 x <- data.frame(x = c(1, 2), y = c(1, 1))
 check_key(x)
 try(check_key(x, "y"))
+
+# the rows with a duplicated key
+rlang::catch_cnd(check_key(x, "y"))$duplicates
 }
 \seealso{
 Other check:

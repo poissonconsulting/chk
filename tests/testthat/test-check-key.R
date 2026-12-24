@@ -45,3 +45,27 @@ test_that("check_key na_distinct does not depend on the order of key", {
   expect_invisible(check_key(x[1, ], c("a", "b"), na_distinct = TRUE))
   expect_chk_error(check_key(x, c("a", "b")), "must be a unique key")
 })
+
+test_that("check_key error includes all rows with a duplicated key", {
+  x <- data.frame(id = c(1, 2, 1, 3, 1), value = letters[1:5])
+  err <- rlang::catch_cnd(check_key(x, "id"))
+  expect_s3_class(err, "chk_error")
+  expect_identical(err$duplicates, x[c(1, 3, 5), ])
+
+  err <- rlang::catch_cnd(check_data(x, key = "id"))
+  expect_identical(err$duplicates, x[c(1, 3, 5), ])
+})
+
+test_that("check_key error duplicates uses all the key columns", {
+  x <- data.frame(a = c(1, 1, 1, 2), b = c("u", "v", "v", "v"), value = 1:4)
+  err <- rlang::catch_cnd(check_key(x, c("a", "b")))
+  expect_identical(err$duplicates, x[2:3, ])
+})
+
+test_that("check_key error duplicates respects na_distinct", {
+  x <- data.frame(a = c(1, 1, 2, 2), b = c(NA, NA, 3, 3))
+  err <- rlang::catch_cnd(check_key(x, c("a", "b")))
+  expect_identical(err$duplicates, x)
+  err <- rlang::catch_cnd(check_key(x, c("a", "b"), na_distinct = TRUE))
+  expect_identical(err$duplicates, x[3:4, ])
+})
