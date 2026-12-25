@@ -1,5 +1,41 @@
 # Changelog
 
+## chk 0.11.0.9007
+
+### Bug fixes
+
+- Chk_join() distinguishes NA from “NA” and allows partially named by
+  ([\#339](https://github.com/poissonconsulting/chk/issues/339)).
+
+- Check_files() and check_dirs() return x
+  ([\#338](https://github.com/poissonconsulting/chk/issues/338)).
+
+- Generate_check_data() code passes for fractional dates and times
+  ([@M-Colley](https://github.com/M-Colley),
+  [\#335](https://github.com/poissonconsulting/chk/issues/335)).
+
+- Check_key() no longer reports distinct rows as duplicates
+  ([@M-Colley](https://github.com/M-Colley),
+  [\#334](https://github.com/poissonconsulting/chk/issues/334)).
+
+- Check_dim() and check_length() return x
+  ([@M-Colley](https://github.com/M-Colley),
+  [\#333](https://github.com/poissonconsulting/chk/issues/333)).
+
+- Check_values() returns x without dropping missing values
+  ([@M-Colley](https://github.com/M-Colley),
+  [\#332](https://github.com/poissonconsulting/chk/issues/332)).
+
+- Chkor_vld() errors when namespaced vld\_ calls all fail
+  ([@M-Colley](https://github.com/M-Colley),
+  [\#331](https://github.com/poissonconsulting/chk/issues/331)).
+
+### Features
+
+- Check_key() error includes the duplicated rows
+  ([\#127](https://github.com/poissonconsulting/chk/issues/127),
+  [\#336](https://github.com/poissonconsulting/chk/issues/336)).
+
 ## chk 0.11.0.9006
 
 ### Features

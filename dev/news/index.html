@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">chk</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.11.0.9006</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.11.0.9007</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,6 +36,23 @@
       <small>Source: <a href="https://github.com/poissonconsulting/chk/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.11.0.9007" id="chk-01109007">chk 0.11.0.9007<a class="anchor" aria-label="anchor" href="#chk-01109007"></a></h2>
+<div class="section level3">
+<h3 id="bug-fixes-0-11-0-9007">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-11-0-9007"></a></h3>
+<ul><li><p>Chk_join() distinguishes NA from “NA” and allows partially named by (<a href="https://github.com/poissonconsulting/chk/issues/339" class="external-link">#339</a>).</p></li>
+<li><p>Check_files() and check_dirs() return x (<a href="https://github.com/poissonconsulting/chk/issues/338" class="external-link">#338</a>).</p></li>
+<li><p>Generate_check_data() code passes for fractional dates and times (<a href="https://github.com/M-Colley" class="external-link">@M-Colley</a>, <a href="https://github.com/poissonconsulting/chk/issues/335" class="external-link">#335</a>).</p></li>
+<li><p>Check_key() no longer reports distinct rows as duplicates (<a href="https://github.com/M-Colley" class="external-link">@M-Colley</a>, <a href="https://github.com/poissonconsulting/chk/issues/334" class="external-link">#334</a>).</p></li>
+<li><p>Check_dim() and check_length() return x (<a href="https://github.com/M-Colley" class="external-link">@M-Colley</a>, <a href="https://github.com/poissonconsulting/chk/issues/333" class="external-link">#333</a>).</p></li>
+<li><p>Check_values() returns x without dropping missing values (<a href="https://github.com/M-Colley" class="external-link">@M-Colley</a>, <a href="https://github.com/poissonconsulting/chk/issues/332" class="external-link">#332</a>).</p></li>
+<li><p>Chkor_vld() errors when namespaced vld_ calls all fail (<a href="https://github.com/M-Colley" class="external-link">@M-Colley</a>, <a href="https://github.com/poissonconsulting/chk/issues/331" class="external-link">#331</a>).</p></li>
+</ul></div>
+<div class="section level3">
+<h3 id="features-0-11-0-9007">Features<a class="anchor" aria-label="anchor" href="#features-0-11-0-9007"></a></h3>
+<ul><li>Check_key() error includes the duplicated rows (<a href="https://github.com/poissonconsulting/chk/issues/127" class="external-link">#127</a>, <a href="https://github.com/poissonconsulting/chk/issues/336" class="external-link">#336</a>).</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.11.0.9006" id="chk-01109006">chk 0.11.0.9006<a class="anchor" aria-label="anchor" href="#chk-01109006"></a></h2>
 <div class="section level3">
