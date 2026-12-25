@@ -1,5 +1,28 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
+# chk 0.11.0.9007
+
+## Bug fixes
+
+- Chk_join() distinguishes NA from "NA" and allows partially named by (#339).
+
+- Check_files() and check_dirs() return x (#338).
+
+- Generate_check_data() code passes for fractional dates and times (@M-Colley, #335).
+
+- Check_key() no longer reports distinct rows as duplicates (@M-Colley, #334).
+
+- Check_dim() and check_length() return x (@M-Colley, #333).
+
+- Check_values() returns x without dropping missing values (@M-Colley, #332).
+
+- Chkor_vld() errors when namespaced vld\_ calls all fail (@M-Colley, #331).
+
+## Features
+
+- Check_key() error includes the duplicated rows (#127, #336).
+
+
 # chk 0.11.0.9006
 
 ## Features
